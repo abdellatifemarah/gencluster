@@ -18,7 +18,12 @@ export default defineConfig({
   projects: [
     {
       name: "chrome",
-      use: { channel: "chrome", launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=default"] } },
+      // The 3D universe needs its feature flag at build time: see playwright.universe.config.ts.
+      testIgnore: /universe\.spec\.ts/,
+      use: {
+        channel: "chrome",
+        launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=default"] },
+      },
     },
     // Firefox runs the site tests only (run with --project=firefox); evidence capture stays on Chrome.
     { name: "firefox", use: { browserName: "firefox" }, testMatch: /site\.spec\.ts/ },

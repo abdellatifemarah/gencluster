@@ -15,6 +15,9 @@ const pages = [
   "/en",
   "/en/people/ivan-franko",
   "/en/submit",
+  "/uk/family",
+  "/en/family",
+  "/uk/family/join",
 ];
 
 for (const path of pages) {

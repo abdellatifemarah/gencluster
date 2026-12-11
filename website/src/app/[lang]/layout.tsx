@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { getFeatures } from "@/lib/features";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { resolveLocale } from "@/i18n";
 import { isDemoMode } from "@/lib/env";
@@ -23,6 +24,7 @@ export const viewport: Viewport = { themeColor: "#070a12", width: "device-width"
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { locale, t } = resolveLocale((await params).lang);
   const user = await getSessionUser();
+  const family = user ? (await getFeatures()).familySpaces : false;
   return (
     <html lang={locale}>
       <body data-demo={isDemoMode() ? "" : undefined}>
@@ -34,7 +36,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             {t.demo.banner}
           </p>
         )}
-        <SiteHeader locale={locale} t={t} user={user} />
+        <SiteHeader locale={locale} t={t} user={user} family={family} />
         <main id="main">{children}</main>
         <SiteFooter locale={locale} t={t} />
       </body>

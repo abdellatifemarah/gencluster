@@ -26,6 +26,12 @@ create policy "family members read family media" on storage.objects
   using (bucket_id = 'family-media' and public.feature_enabled('threads_of_life')
     and public.is_family_member(public.family_space_of_key(name)));
 
+-- Removing a file needs to see it. Editors keep that even while Threads of Life is switched
+-- off, so that deleting a person, a story or a whole space never leaves files behind.
+create policy "family editors see files they may remove" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'family-media' and public.family_can_edit(public.family_space_of_key(name)));
+
 create policy "family editors add family media" on storage.objects
   for insert to authenticated
   with check (bucket_id = 'family-media' and public.feature_enabled('threads_of_life')

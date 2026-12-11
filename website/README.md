@@ -24,21 +24,21 @@ Requirements: Node.js 22+, npm 10+. End-to-end tests need Google Chrome installe
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build / serve it |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | Generate route types, then `tsc --noEmit` |
-| `npm run format` / `format:check` | Prettier |
-| `npm test` | Unit tests + database tests (Vitest) |
-| `npm run test:unit` | Timeline, dates, validation, translations, uploads |
-| `npm run test:db` | Migrations, row level security and workflow on real PostgreSQL (PGlite) |
-| `npm run test:e2e` | Playwright against a production build in demo mode; also refreshes `docs/` evidence |
-| `npm run test:live` | The real sign-in → submit → moderate → publish flow against a Supabase project (see below) |
-| `npm run check` | lint → typecheck → tests → build → e2e |
-| `npm run assets:build` | Rebuild hero particle assets ([docs/HERO_ASSETS.md](docs/HERO_ASSETS.md)) |
-| `npm run seed:build` | Regenerate `supabase/seed.sql` from `content/demo-catalog.json` |
+| Command                           | What it does                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`                     | Development server                                                                         |
+| `npm run build` / `npm start`     | Production build / serve it                                                                |
+| `npm run lint`                    | ESLint                                                                                     |
+| `npm run typecheck`               | Generate route types, then `tsc --noEmit`                                                  |
+| `npm run format` / `format:check` | Prettier                                                                                   |
+| `npm test`                        | Unit tests + database tests (Vitest)                                                       |
+| `npm run test:unit`               | Timeline, dates, validation, translations, uploads                                         |
+| `npm run test:db`                 | Migrations, row level security and workflow on real PostgreSQL (PGlite)                    |
+| `npm run test:e2e`                | Playwright against a production build in demo mode; also refreshes `docs/` evidence        |
+| `npm run test:live`               | The real sign-in → submit → moderate → publish flow against a Supabase project (see below) |
+| `npm run check`                   | lint → typecheck → tests → build → e2e                                                     |
+| `npm run assets:build`            | Rebuild hero particle assets ([docs/HERO_ASSETS.md](docs/HERO_ASSETS.md))                  |
+| `npm run seed:build`              | Regenerate `supabase/seed.sql` from `content/demo-catalog.json`                            |
 
 ## Project layout
 
@@ -82,14 +82,15 @@ switch keeps the current page and query. Old `/ru/...` links land on the same pa
    hero is empty, so publish real heritage profiles with the same slugs or edit the catalog.
 4. Copy `.env.example` to `.env.local` and fill in the values:
 
-   | Variable | Purpose |
-   | --- | --- |
-   | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key |
-   | `NEXT_PUBLIC_SITE_URL` | Public origin, used in sign-in emails |
-   | `NEXT_PUBLIC_CONTACT_EMAIL` | Address shown on the contact page |
+   | Variable                        | Purpose                               |
+   | ------------------------------- | ------------------------------------- |
+   | `NEXT_PUBLIC_SUPABASE_URL`      | Project URL                           |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key                       |
+   | `NEXT_PUBLIC_SITE_URL`          | Public origin, used in sign-in emails |
+   | `NEXT_PUBLIC_CONTACT_EMAIL`     | Address shown on the contact page     |
 
    There is **no service-role key** anywhere in this application.
+
 5. Sign in once with your own email, then make yourself admin in the SQL editor:
 
    ```sql
@@ -184,17 +185,17 @@ rate limits, and complete the launch blockers in `HANDOFF_REPORT.md`.
 
 ## Asset and content provenance ledger
 
-| Item | Source | Status |
-| --- | --- | --- |
+| Item                                                                      | Source                                                                           | Status                                                                                                                               |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Five hero / profile portraits (`public/hero/*.webp`, `*.bin`, thumbnails) | Cropped from the approved design render in the handoff (AI-assisted concept art) | **Demo only.** Not documentary photographs; rights and historical provenance not cleared. Must be replaced or cleared before launch. |
-| Logo, waves, icons, orbit | Drawn as original vector / procedural graphics in this codebase | Original work |
-| Fonts: Manrope, Cormorant Garamond | npm `@fontsource*` packages, self-hosted | SIL Open Font License |
-| Heritage biographies (uk) | Written for the demo from widely documented facts | Needs editorial fact-check |
-| Quotation on the homepage | Lesya Ukrainka, «Лісова пісня» (1911) | Wording and attribution to be checked against a printed edition |
-| Source citations on demo profiles | Encyclopedia article titles, no links | To be verified and linked by an editor |
-| Demo relationships (2) | Documented professional links between historical figures | Demo; editor to confirm |
-| Memorial profiles | None | Intentionally empty |
-| Reference videos and third-party screenshots in the handoff | Not used anywhere in the site | — |
+| Logo, waves, icons, orbit                                                 | Drawn as original vector / procedural graphics in this codebase                  | Original work                                                                                                                        |
+| Fonts: Manrope, Cormorant Garamond                                        | npm `@fontsource*` packages, self-hosted                                         | SIL Open Font License                                                                                                                |
+| Heritage biographies (uk)                                                 | Written for the demo from widely documented facts                                | Needs editorial fact-check                                                                                                           |
+| Quotation on the homepage                                                 | Lesya Ukrainka, «Лісова пісня» (1911)                                            | Wording and attribution to be checked against a printed edition                                                                      |
+| Source citations on demo profiles                                         | Encyclopedia article titles, no links                                            | To be verified and linked by an editor                                                                                               |
+| Demo relationships (2)                                                    | Documented professional links between historical figures                         | Demo; editor to confirm                                                                                                              |
+| Memorial profiles                                                         | None                                                                             | Intentionally empty                                                                                                                  |
+| Reference videos and third-party screenshots in the handoff               | Not used anywhere in the site                                                    | —                                                                                                                                    |
 
 ## Known limitations
 
@@ -205,6 +206,17 @@ rate limits, and complete the launch blockers in `HANDOFF_REPORT.md`.
 - Moderators see the author's id, not their email; replies go through the moderator
   message shown in the contributor's account. No email notifications are sent.
 - Search is substring matching on names; no fuzzy or full-text search yet.
+
+## Phase 2 (branch `phase-2`)
+
+Private family spaces, family constellation, Threads of Life and an optional 3D universe are
+built behind database feature flags (`feature_flags`, all off by default). See
+[HANDOFF_REPORT.md](HANDOFF_REPORT.md) and [docs/PHASE2_GOVERNANCE.md](docs/PHASE2_GOVERNANCE.md).
+
+- Migrations: `0007_family.sql`, `0008_family_storage.sql`; rollbacks in `supabase/rollback/`.
+- 3D universe tests: `npx playwright test -c playwright.universe.config.ts`.
+- Family flow on a real project with the flags on: `npm run test:live` (skips itself when off).
+- Demo mode can preview the 3D universe with `NEXT_PUBLIC_DEMO_FEATURES=universe_3d`.
 
 ## Phase 2 extension points
 

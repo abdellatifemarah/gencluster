@@ -87,6 +87,8 @@ create table public.family_members (
   space_id uuid not null references public.family_spaces (id) on delete cascade,
   user_id uuid not null references auth.users (id) on delete cascade,
   role text not null check (role in ('owner', 'editor', 'viewer')),
+  -- The name a member chooses to show to the others in this space (never their email).
+  display_name text check (char_length(display_name) <= 80),
   -- Memory-calendar reminders are opt-in. Nothing is sent by this codebase.
   notify_opt_in boolean not null default false,
   joined_at timestamptz not null default now(),
@@ -333,6 +335,43 @@ set search_path = public
 as $$
   insert into public.family_audit (space_id, actor_id, action, detail) values (p_space, auth.uid(), p_action, coalesce(p_detail, '{}'::jsonb));
 $$;
+
+-- A space must never be left without an owner. Normal removal is blocked by `last_owner`;
+-- this covers the one path that bypasses it: the owner's account being deleted. The
+-- longest-standing editor (failing that, member) becomes the owner. If nobody is left, the
+-- space's records are removed: no one could reach them again.
+create function public.family_members_keep_owner()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  heir uuid;
+begin
+  if old.role <> 'owner'
+     or not exists (select 1 from public.family_spaces where id = old.space_id)
+     or exists (select 1 from public.family_members where space_id = old.space_id and role = 'owner') then
+    return null;
+  end if;
+  select user_id into heir from public.family_members where space_id = old.space_id
+    order by (role = 'editor') desc, joined_at, user_id limit 1;
+  if heir is null then
+    insert into public.family_audit (space_id, action, detail)
+      values (old.space_id, 'space_removed_no_members',
+        jsonb_build_object('files', (select count(*) from public.family_media where space_id = old.space_id)));
+    delete from public.family_spaces where id = old.space_id;
+  else
+    update public.family_members set role = 'owner' where space_id = old.space_id and user_id = heir;
+    insert into public.family_audit (space_id, action, detail)
+      values (old.space_id, 'ownership_inherited', jsonb_build_object('user', heir));
+  end if;
+  return null;
+end;
+$$;
+revoke all on function public.family_members_keep_owner() from public, anon, authenticated;
+create trigger family_members_keep_owner after delete on public.family_members
+  for each row execute function public.family_members_keep_owner();
 
 -- ---------------------------------------------------------------------------
 -- Row level security: members read their own space; nobody writes tables directly.
@@ -590,6 +629,20 @@ declare
   uid uuid := public.require_family_role(p_space, array['owner', 'editor', 'viewer']);
 begin
   update public.family_members set notify_opt_in = coalesce(p_opt_in, false) where space_id = p_space and user_id = uid;
+end;
+$$;
+
+create function public.set_family_display_name(p_space uuid, p_name text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  uid uuid := public.require_family_role(p_space, array['owner', 'editor', 'viewer']);
+begin
+  update public.family_members set display_name = nullif(left(btrim(coalesce(p_name, '')), 80), '')
+  where space_id = p_space and user_id = uid;
 end;
 $$;
 
@@ -956,6 +1009,7 @@ revoke all on function
   public.create_family_invitation(uuid, text, integer), public.revoke_family_invitation(uuid),
   public.accept_family_invitation(text), public.set_family_member_role(uuid, uuid, text),
   public.remove_family_member(uuid, uuid), public.set_family_notify(uuid, boolean),
+  public.set_family_display_name(uuid, text),
   public.save_family_person(uuid, uuid, jsonb), public.delete_family_person(uuid, text),
   public.withdraw_family_consent(uuid), public.save_family_relation(uuid, uuid, uuid, text, text),
   public.delete_family_relation(uuid), public.set_family_layout(uuid, jsonb),
@@ -972,6 +1026,7 @@ grant execute on function
   public.create_family_invitation(uuid, text, integer), public.revoke_family_invitation(uuid),
   public.accept_family_invitation(text), public.set_family_member_role(uuid, uuid, text),
   public.remove_family_member(uuid, uuid), public.set_family_notify(uuid, boolean),
+  public.set_family_display_name(uuid, text),
   public.save_family_person(uuid, uuid, jsonb), public.delete_family_person(uuid, text),
   public.withdraw_family_consent(uuid), public.save_family_relation(uuid, uuid, uuid, text, text),
   public.delete_family_relation(uuid), public.set_family_layout(uuid, jsonb),

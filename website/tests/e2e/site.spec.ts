@@ -380,3 +380,19 @@ test.describe("responsive and keyboard", () => {
     expect(["solid", "not-focus-visible"]).toContain(outline);
   });
 });
+
+test("Phase 2 stays closed until it is switched on", async ({ page }) => {
+  // Demo mode has no backend, so family spaces are unavailable and say so.
+  await page.goto("/uk/family");
+  await expect(page.getByTestId("backend-off")).toBeVisible();
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await page.goto("/en/family/join?token=" + "a".repeat(64));
+  await expect(page.getByTestId("backend-off")).toBeVisible();
+  await page.goto("/uk/family/11111111-2222-4333-8444-555555555555");
+  await expect(page).toHaveURL(/\/uk\/family$/);
+  // No family link in the header, and the 3D universe toggle is absent by default.
+  await page.goto("/uk/memory");
+  await expect(page.getByRole("link", { name: "Родина" })).toHaveCount(0);
+  await expect(page.getByTestId("universe-view")).toHaveCount(0);
+});

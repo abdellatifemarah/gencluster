@@ -1,0 +1,125 @@
+/* Optional 3D view of the universe page (Phase 2, behind the universe_3d flag). */
+.universe-view {
+  margin-bottom: 14px;
+}
+.universe-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.universe-toggle .btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold-strong);
+  background: rgba(226, 189, 138, 0.1);
+}
+.universe-blocked {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.universe-view .star-map {
+  margin-bottom: 0;
+}
+.universe3d {
+  position: relative;
+}
+.universe3d-stage,
+.universe3d-loading {
+  position: relative;
+  aspect-ratio: 1000 / 440;
+  min-height: 320px;
+  max-height: 72vh;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 50%, #131d31 0%, #080b14 72%);
+  overflow: hidden;
+}
+.universe3d-stage {
+  touch-action: none;
+  cursor: grab;
+}
+.universe3d-stage:active {
+  cursor: grabbing;
+}
+.universe3d-stage:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.universe3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.universe-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.universe-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  text-shadow:
+    0 0 6px #05070d,
+    0 0 2px #05070d;
+  will-change: transform;
+}
+.universe3d-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+}
+.universe3d-controls .btn {
+  min-width: 40px;
+  background: rgba(13, 18, 29, 0.82);
+}
+.universe3d-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.universe3d-card {
+  position: absolute;
+  left: 12px;
+  bottom: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(13, 18, 29, 0.94);
+  font-size: 14px;
+}
+.universe3d-card span {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .universe3d-stage,
+  .universe3d-loading {
+    aspect-ratio: 4 / 5;
+    max-height: 64vh;
+  }
+  .universe3d-card {
+    position: static;
+    margin-top: 8px;
+  }
+}
+.universe3d-loading {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--text-soft);
+}

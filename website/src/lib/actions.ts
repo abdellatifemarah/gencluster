@@ -13,7 +13,7 @@ import { getSessionUser, getSupabase, isModeratorRole } from "@/lib/supabase/ser
 import { isEmail, isSlug, isUuid, parseSubmissionForm } from "@/lib/validation";
 
 /** Result shown by <ActionForm>. `error` is a key of the dictionary's `errors` section. */
-export type ActionState = { ok: boolean; error?: string; message?: string } | null;
+export type ActionState = { ok: boolean; error?: string; message?: string; data?: string } | null;
 
 const fail = (error: string): ActionState => ({ ok: false, error });
 const str = (f: FormData, name: string, max = 2000): string => {

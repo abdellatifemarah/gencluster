@@ -5,13 +5,24 @@ import { isModeratorRole, type SessionUser } from "@/lib/supabase/server";
 import { HeaderNav, type NavLabels } from "./HeaderNav";
 import { Logo } from "./Logo";
 
-export function SiteHeader({ locale, t, user }: { locale: Locale; t: Dictionary; user: SessionUser | null }) {
+export function SiteHeader({
+  locale,
+  t,
+  user,
+  family = false,
+}: {
+  locale: Locale;
+  t: Dictionary;
+  user: SessionUser | null;
+  family?: boolean;
+}) {
   const items = [
     { path: "/", label: t.nav.home },
     { path: "/memory", label: t.nav.memory },
     { path: "/submit", label: t.nav.submit },
     { path: "/about", label: t.nav.about },
   ];
+  if (user && family) items.push({ path: "/family", label: t.family.nav });
   if (user && isModeratorRole(user.role)) items.push({ path: "/admin", label: t.nav.admin });
   const labels: NavLabels = {
     main: t.nav.main,
