@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { ActionForm } from "@/components/ActionForm";
+import { SignInForm } from "@/components/SignInForm";
 import { resolveLocale } from "@/i18n";
 import { href } from "@/i18n/config";
-import { signInAction } from "@/lib/actions";
 import { isDemoMode } from "@/lib/env";
 import { getSessionUser } from "@/lib/supabase/server";
 
@@ -35,37 +34,13 @@ export default async function SignInPage({ params, searchParams }: PageProps<"/[
           </p>
         )}
       </div>
-      <ActionForm
-        action={signInAction}
-        messages={{ ...t.errors, sent: t.signIn.sent }}
+      <SignInForm
+        locale={locale}
+        disabled={demo}
+        labels={t.signIn}
+        messages={{ ...t.errors, sent: t.signIn.sent, confirm: t.signIn.confirm }}
         fallbackError={t.errors.generic}
-        className="form"
-      >
-        <input type="hidden" name="lang" value={locale} />
-        <fieldset disabled={demo}>
-          <div className="field">
-            <label htmlFor="email">{t.signIn.email}</label>
-            <input
-              className="input"
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              maxLength={254}
-              aria-describedby="email-hint"
-            />
-            <span className="hint" id="email-hint">
-              {t.signIn.privacy}
-            </span>
-          </div>
-          <div className="form-actions">
-            <button className="btn btn--gold" type="submit">
-              {t.signIn.send}
-            </button>
-          </div>
-        </fieldset>
-      </ActionForm>
+      />
     </div>
   );
 }
