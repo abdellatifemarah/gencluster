@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "count": 22000,
+  "linePool": 3000,
+  "sphere": "/hero/sphere.bin",
+  "lines": "/hero/lines.bin",
+  "portraits": [
+    {
+      "slug": "taras-shevchenko",
+      "bin": "/hero/taras-shevchenko.bin",
+      "image": "/hero/taras-shevchenko.webp",
+      "thumb": "/hero/taras-shevchenko-thumb.webp",
+      "imageWidth": 480,
+      "imageHeight": 480,
+      "stage": {
+        "width": 2.2,
+        "height": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "slug": "mykhailo-hrushevsky",
+      "bin": "/hero/mykhailo-hrushevsky.bin",
+      "image": "/hero/mykhailo-hrushevsky.webp",
+      "thumb": "/hero/mykhailo-hrushevsky-thumb.webp",
+      "imageWidth": 480,
+      "imageHeight": 480,
+      "stage": {
+        "width": 2.2,
+        "height": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "slug": "lesya-ukrainka",
+      "bin": "/hero/lesya-ukrainka.bin",
+      "image": "/hero/lesya-ukrainka.webp",
+      "thumb": "/hero/lesya-ukrainka-thumb.webp",
+      "imageWidth": 800,
+      "imageHeight": 560,
+      "stage": {
+        "width": 3.1428571428571432,
+        "height": 2.2,
+        "offsetX": 0.03,
+        "offsetY": 0
+      }
+    },
+    {
+      "slug": "ivan-franko",
+      "bin": "/hero/ivan-franko.bin",
+      "image": "/hero/ivan-franko.webp",
+      "thumb": "/hero/ivan-franko-thumb.webp",
+      "imageWidth": 480,
+      "imageHeight": 480,
+      "stage": {
+        "width": 2.2,
+        "height": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "slug": "vasyl-stus",
+      "bin": "/hero/vasyl-stus.bin",
+      "image": "/hero/vasyl-stus.webp",
+      "thumb": "/hero/vasyl-stus-thumb.webp",
+      "imageWidth": 480,
+      "imageHeight": 480,
+      "stage": {
+        "width": 2.2,
+        "height": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    }
+  ]
+}

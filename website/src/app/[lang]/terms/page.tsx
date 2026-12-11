@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { resolveLocale } from "@/i18n";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/terms">): Promise<Metadata> {
+  const { t } = resolveLocale((await params).lang);
+  return { title: t.pages.termsTitle };
+}
+
+export default async function Page({ params }: PageProps<"/[lang]/terms">) {
+  const { t } = resolveLocale((await params).lang);
+  return (
+    <div className="page page--narrow">
+      <header className="page-head">
+        <span className="eyebrow">{t.brand.tagline}</span>
+        <h1 className="page-title">{t.pages.termsTitle}</h1>
+      </header>
+      <p className="notice" style={{ marginBottom: 28 }} data-testid="legal-draft">
+        {t.pages.draftNotice}
+      </p>
+      <div className="prose">
+        {t.pages.terms.map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,111 @@
+{
+  "count": 22000,
+  "handoffSource": "../handoff/GENCLUSTER_Developer_Handoff/02_approved_design/approved-design-high-res-earlier.png",
+  "note": "Crops are in pixels of the 1672x941 handoff render. Demo artwork only: not cleared for launch.",
+  "portraits": [
+    {
+      "slug": "taras-shevchenko",
+      "crop": {
+        "left": 404,
+        "top": 618,
+        "width": 116,
+        "height": 116
+      },
+      "mask": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "rx": 0.43,
+        "ry": 0.47,
+        "feather": 0.4
+      },
+      "height": 2.2,
+      "offsetY": 0.0,
+      "gamma": 0.8
+    },
+    {
+      "slug": "mykhailo-hrushevsky",
+      "crop": {
+        "left": 580,
+        "top": 630,
+        "width": 120,
+        "height": 120
+      },
+      "mask": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "rx": 0.43,
+        "ry": 0.47,
+        "feather": 0.4
+      },
+      "height": 2.2,
+      "offsetY": 0.0,
+      "gamma": 0.8
+    },
+    {
+      "slug": "lesya-ukrainka",
+      "crop": {
+        "left": 480,
+        "top": 78,
+        "width": 800,
+        "height": 560
+      },
+      "thumbCrop": {
+        "left": 771,
+        "top": 630,
+        "width": 120,
+        "height": 120
+      },
+      "mask": {
+        "cx": 0.5,
+        "cy": 0.52,
+        "rx": 0.5,
+        "ry": 0.52,
+        "feather": 0.22,
+        "bottomFade": 0.1
+      },
+      "height": 2.2,
+      "offsetY": 0.0,
+      "gamma": 1.25,
+      "fallbackWidth": 800,
+      "offsetX": 0.03
+    },
+    {
+      "slug": "ivan-franko",
+      "crop": {
+        "left": 955,
+        "top": 632,
+        "width": 116,
+        "height": 116
+      },
+      "mask": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "rx": 0.43,
+        "ry": 0.47,
+        "feather": 0.4
+      },
+      "height": 2.2,
+      "offsetY": 0.0,
+      "gamma": 0.8
+    },
+    {
+      "slug": "vasyl-stus",
+      "crop": {
+        "left": 1131,
+        "top": 624,
+        "width": 112,
+        "height": 112
+      },
+      "mask": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "rx": 0.43,
+        "ry": 0.47,
+        "feather": 0.4
+      },
+      "height": 2.2,
+      "offsetY": 0.0,
+      "gamma": 0.8
+    }
+  ]
+}
