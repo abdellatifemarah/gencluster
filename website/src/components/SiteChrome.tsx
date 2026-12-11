@@ -22,7 +22,7 @@ export function SiteHeader({ locale, t, user }: { locale: Locale; t: Dictionary;
   };
   return (
     <header className="site-header">
-      <Link className="brand" href={href(locale)} aria-label="GENCLUSTER Ukraine">
+      <Link className="brand" href={href(locale)}>
         <Logo />
         <span>
           <span className="brand-name">GENCLUSTER</span>

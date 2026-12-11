@@ -14,12 +14,15 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   outputDir: "test-results",
-  use: {
-    baseURL: `http://localhost:${PORT}`,
-    channel: "chrome",
-    viewport: { width: 1536, height: 864 },
-    launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=default"] },
-  },
+  use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1536, height: 864 } },
+  projects: [
+    {
+      name: "chrome",
+      use: { channel: "chrome", launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=default"] } },
+    },
+    // Firefox runs the site tests only (run with --project=firefox); evidence capture stays on Chrome.
+    { name: "firefox", use: { browserName: "firefox" }, testMatch: /site\.spec\.ts/ },
+  ],
   webServer: {
     command: `npm run build && npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}/uk`,

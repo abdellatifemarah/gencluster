@@ -76,7 +76,7 @@ export function Constellation({
   });
   return (
     <div className="constellation">
-      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label}>
+      <svg viewBox={`0 0 ${w} ${h}`} role="group" aria-label={label}>
         {nodes.map((n) => (
           <line
             key={`l-${n.r.id}-${n.r.type}`}

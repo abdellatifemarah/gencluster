@@ -15,7 +15,9 @@ All on one machine: Linux, Node 22.22, Google Chrome 146 (headless), Intel UHD G
 | Unit tests | `npm run test:unit` | 30 / 30 pass |
 | Database tests | `npm run test:db` | 22 / 22 pass (PGlite, PostgreSQL 19 engine) |
 | Production build | `npm run build` | Pass |
-| Browser tests | `npm run test:e2e` | 29 / 29 pass (demo mode) |
+| Browser tests | `npm run test:e2e` | Chrome: all pass (site, evidence, accessibility); Firefox 162: 26 / 26 site tests pass |
+| Accessibility | part of e2e (axe-core, WCAG 2.1 A/AA incl. contrast) | 0 violations on 10 pages |
+| Deployed site | `LIVE_BASE_URL=https://gencluster.vercel.app npm run test:live` | 1 / 1 pass: the full flow on the deployed site |
 | Live backend | `npm run test:live` | 1 / 1 pass on a real Supabase project (PostgreSQL 17): all four migrations applied with `supabase db push`; sign-in, photo upload (private, re-encoded, EXIF removed), draft, submit, moderator approval, publication, photo clearance, unpublish, audit trail. One earlier run failed once at the moderator sign-in and did not reproduce in three later runs |
 | Dependency audit | `npm audit --omit=dev` | 0 vulnerabilities |
 | Clean install | `rm -rf node_modules .next && npm ci && npm run check` | Pass (exact versions pinned in `package.json`) |
@@ -28,18 +30,14 @@ cycle, then a manual selection); `performance.json`.
 
 ## Not run or not verified
 
-- **Sign-in email delivery.** The live test signs in with a link generated through the
-  Supabase admin API and the site's own `/auth/callback`. Requesting a link from the
-  sign-in form and receiving the real email was not exercised, and no custom SMTP is set
-  up (Supabase's built-in sender is rate-limited and only for testing).
+- **Sign-in email.** Supabase accepted a real sign-in email for delivery to the owner's
+  address, but its arrival and the emailed link were not checked by the build. Supabase's
+  built-in sender is rate-limited and for testing only; no custom SMTP is set up.
 - **Corrections and relationship submissions** were tested at database level only, not
   through the browser on the live project.
-- **Real devices and other browsers.** No phone, tablet, Firefox or Safari was tested. The
+- **Real devices and Safari.** No phone, tablet or Safari was tested (Firefox was). The
   "390 px" frame rate is a small window on desktop hardware, not a phone measurement.
-- **Accessibility audit.** Keyboard order, focus, labels and reduced motion are tested
-  automatically. Colour contrast was not measured with a tool and no screen reader was used.
-- **Pause when the tab is hidden**: implemented and the no-catch-up rule is unit-tested;
-  not exercised in a browser test.
+- **Screen readers.** Automated WCAG checks pass; no screen reader was used.
 - **Visual comparison** with the approved screenshot was done by eye, not pixel-diffed.
 
 ## Acceptance checklist
@@ -99,7 +97,7 @@ cycle, then a manual selection); `performance.json`.
 5. Security review before public traffic: edge rate limiting, Content-Security-Policy,
    Supabase Auth rate limits and email templates, a penetration test of the write paths.
 6. Backups configured and a restore rehearsed.
-7. Tests on real phones and in Firefox and Safari; a contrast and screen-reader pass.
+7. Tests on real phones and in Safari; a screen-reader pass.
 
 ## What was deliberately not built
 
