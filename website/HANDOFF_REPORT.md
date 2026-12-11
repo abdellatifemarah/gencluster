@@ -118,7 +118,14 @@ sent by the application itself (Supabase sends the sign-in link once configured)
 
 ---
 
-# Phase 2 (branch `phase-2`, not deployed)
+# Phase 2
+
+**Update, 12 December 2026 (later the same day):** at the owner's request Phase 2 was merged to `main`,
+migrations `0007` and `0008` were applied to production, the site was deployed and the flags
+`family_spaces`, `threads_of_life` and `universe_3d` were switched on (`time_capsule` stays off).
+The family, moderation and registration flows passed against https://gencluster.vercel.app.
+Privacy policy and terms were rewritten as full texts; they were not reviewed by a lawyer.
+The paragraphs below describe the state before that release.
 
 Everything below lives on the `phase-2` branch. The public site and the production database are
 unchanged: migrations `0007` and `0008` were applied only to a separate development project
