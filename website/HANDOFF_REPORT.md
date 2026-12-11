@@ -1,7 +1,7 @@
 # Phase 1 handoff report
 
-Built 2026-12-12 from `GENCLUSTER_Developer_Handoff`. The source is published on GitHub; the site itself is not deployed anywhere. This is a runnable Phase 1 codebase.
-**It is not deployed and not production-ready**: sign-in email delivery is untested,
+Built 2026-12-12 from `GENCLUSTER_Developer_Handoff`. The source is on GitHub and the site is deployed at https://gencluster.vercel.app. This is a runnable Phase 1 codebase.
+**It is deployed with demo content and is not launch-ready**: sign-in email uses Supabase's test sender,
 and the content and artwork are demo material.
 
 ## Results of the checks that were run
@@ -21,7 +21,7 @@ All on one machine: Linux, Node 22.22, Google Chrome 146 (headless), Intel UHD G
 | Clean install | `rm -rf node_modules .next && npm ci && npm run check` | Pass (exact versions pinned in `package.json`) |
 | Frame rate | part of e2e → `docs/performance.json` | 60.1 fps average at 1536×864 with 22 000 points; 60.1 fps in a 390×844 viewport with 6 000 points |
 
-Evidence in `docs/`: screenshots at 1536×864 (uk, ru, sphere, converging), 1440×900,
+Evidence in `docs/`: screenshots at 1536×864 (portrait, sphere, converging), 1440×900,
 768×1024, 390×844 and inner pages (the 1536×864 and 390 px ones were reviewed by eye,
 the rest only spot-checked); `recordings/hero-cycle-and-selection.webm` (one full
 cycle, then a manual selection); `performance.json`.
@@ -50,7 +50,7 @@ cycle, then a manual selection); `performance.json`.
 | Homepage matches the flat reference; screenshots at 1536×864 and 390×844; links work | Done, with the differences listed below |
 | Particles transform sphere → face → sphere; ≥ 2 portraits; stable UI; recording | Done (5 portraits) |
 | Previous / next, pause, no jump between faces, static fallback, reduced motion, no audio, resize / visibility | Done; tab-hidden behaviour not browser-tested |
-| UA / RU switch persists and translates UI, errors and empty states; `lang`; keyboard | Done; Russian text not independently reviewed |
+| Languages | Changed at the owner's request: the site is Ukrainian only, the UA / RU switch was removed, old `/ru` links redirect |
 | Heritage and memorial separate; search / filter; profile route; private data unreachable from the API | Done in demo mode and at database level |
 | Contributor auth, draft / submission / correction against a real backend; admin moderation with distinct roles; unauthorized access and uploads rejected | Done for new memorial pages on a live Supabase project (`npm run test:live`); corrections and relationships at database level only; real email delivery not exercised |
 | Approved links only in constellations; unknown dates preserved; stable star coordinates | Done |
@@ -78,7 +78,7 @@ cycle, then a manual selection); `performance.json`.
 
 1. Which real portraits to use, and who clears rights and provenance for each.
 2. Approve or replace the homepage quotation and the "symbol of an unbroken spirit" line.
-3. Who reviews the Russian text; who fact-checks the heritage biographies and sources.
+3. Who fact-checks the heritage biographies and sources.
 4. Moderation policy: who may be a moderator, what evidence is enough, response times,
    whether contributors get email notifications.
 5. Whether the demo heritage catalog stays at launch (relabelled after review) or is removed.
@@ -93,7 +93,7 @@ cycle, then a manual selection); `performance.json`.
    URLs for the real domain) and receive a real sign-in link end to end.
 2. Replace or clear every demo portrait. They are concept art and must not be published
    as documentary photographs.
-3. Independent review of all Russian text; editorial check of biographies, the quotation
+3. Editorial check of biographies, the quotation
    and source citations.
 4. Legal review of privacy, terms and the consent wording on the submission form.
 5. Security review before public traffic: edge rate limiting, Content-Security-Policy,

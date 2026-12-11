@@ -1,14 +1,15 @@
-export const locales = ["uk", "ru"] as const;
+/** The site is Ukrainian. The locale segment stays in URLs so another language can be added later. */
+export const locales = ["uk"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "uk";
 export const LOCALE_COOKIE = "gc_locale";
 
-export const isLocale = (value: string | undefined | null): value is Locale => value === "uk" || value === "ru";
+export const isLocale = (value: string | undefined | null): value is Locale => value === "uk";
 
-/** Label shown in the language switch (the design uses UA / RU). */
-export const localeLabel: Record<Locale, string> = { uk: "UA", ru: "RU" };
+/** Label shown in the header. */
+export const localeLabel: Record<Locale, string> = { uk: "UA" };
 
-/** Prefixes a site path with the locale: href("ru", "/heritage") -> "/ru/heritage". */
+/** Prefixes a site path with the locale: href("uk", "/heritage") -> "/uk/heritage". */
 export function href(locale: Locale, path = "/"): string {
   const clean = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `/${locale}${clean}`;

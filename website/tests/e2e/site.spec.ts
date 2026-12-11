@@ -170,23 +170,19 @@ test.describe("homepage hero", () => {
 });
 
 test.describe("languages", () => {
-  test("Ukrainian by default; the choice persists and translates the interface", async ({ page }) => {
+  test("the site is Ukrainian only; old /ru links land on the Ukrainian page", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/uk$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "uk");
-    await page.goto("/uk/people/ivan-franko");
-    await page.getByTestId("lang-ru").click();
-    await expect(page).toHaveURL(/\/ru\/people\/ivan-franko$/);
-    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
-    await expect(page.locator("h1")).toContainText("Иван Франко");
-    await expect(page.getByRole("link", { name: "Вселенная памяти" })).toBeVisible();
-    await page.getByRole("link", { name: "Вселенная памяти" }).click();
-    await expect(page).toHaveURL(/\/ru\/memory$/);
-    await page.goto("/"); // remembered
-    await expect(page).toHaveURL(/\/ru$/);
+    await expect(page.locator(".lang-switch")).toHaveCount(0);
+    await page.goto("/ru/people/ivan-franko");
+    await expect(page).toHaveURL(/\/uk\/people\/ivan-franko$/);
+    await expect(page.locator("h1")).toContainText("Іван Франко");
+    await page.goto("/ru");
+    await expect(page).toHaveURL(/\/uk$/);
     await page.goto("/heritage?q=x");
-    await expect(page).toHaveURL(/\/ru\/heritage\?q=x$/);
-    await expect(page.getByRole("status")).toHaveText("По этому запросу ничего не найдено.");
+    await expect(page).toHaveURL(/\/uk\/heritage\?q=x$/);
+    await expect(page.getByRole("status")).toHaveText("За цим запитом нічого не знайдено.");
   });
 
   test("unknown pages get a localized 404", async ({ page }) => {
@@ -195,8 +191,6 @@ test.describe("languages", () => {
       expect(res?.status()).toBe(404);
       await expect(page.locator("h1")).toHaveText("Сторінку не знайдено");
     }
-    await page.goto("/ru/people/nobody-here");
-    await expect(page.locator("h1")).toHaveText("Страница не найдена");
   });
 });
 
@@ -248,13 +242,13 @@ test.describe("directories and profiles", () => {
     await expect(page.getByTestId("relations").locator("li")).toHaveCount(2);
     await expect(page.locator(".constellation svg")).toBeVisible();
     const star = await page.getByTestId("star").textContent();
-    await page.goto("/ru/people/ivan-franko");
-    expect(await page.getByTestId("star").textContent()).toBe(star); // same star in every language
-    await page.getByTestId("relations").getByRole("link", { name: "Леся Украинка" }).click();
-    await expect(page).toHaveURL(/\/ru\/people\/lesya-ukrainka$/);
-    await page.getByRole("link", { name: "Предложить исправление" }).click();
+    await page.reload();
+    expect(await page.getByTestId("star").textContent()).toBe(star); // the star never moves
+    await page.getByTestId("relations").getByRole("link", { name: "Леся Українка" }).click();
+    await expect(page).toHaveURL(/\/uk\/people\/lesya-ukrainka$/);
+    await page.getByRole("link", { name: "Запропонувати виправлення" }).click();
     await expect(page).toHaveURL(/kind=correction&profile=lesya-ukrainka/);
-    await expect(page.getByLabel("Адрес страницы (идентификатор)")).toHaveValue("lesya-ukrainka");
+    await expect(page.getByLabel("Адреса сторінки (ідентифікатор)")).toHaveValue("lesya-ukrainka");
   });
 });
 
@@ -277,7 +271,7 @@ test.describe("demo mode never fakes a write", () => {
   });
 
   test("legal pages are marked as drafts and the contact page admits it has no address yet", async ({ page }) => {
-    for (const path of ["/uk/privacy", "/ru/terms"]) {
+    for (const path of ["/uk/privacy", "/uk/terms"]) {
       await page.goto(path);
       await expect(page.getByTestId("legal-draft")).toBeVisible();
     }
@@ -294,10 +288,9 @@ test.describe("responsive and keyboard", () => {
       await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
       for (const path of [
         "/uk",
-        "/ru",
         "/uk/heritage",
         "/uk/memory",
-        "/ru/people/lesya-ukrainka",
+        "/uk/people/lesya-ukrainka",
         "/uk/submit?kind=correction",
         "/uk/about",
       ]) {

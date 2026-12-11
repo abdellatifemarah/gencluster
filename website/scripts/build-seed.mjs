@@ -46,8 +46,8 @@ for (const p of catalog.profiles) {
   }
   const key = `/hero/${p.slug}.webp`;
   out.push(
-    `insert into public.media (profile_id, storage_key, alt_uk, alt_ru, rights_statement, provenance, consent_scope, is_artistic, status)`,
-    `select ${q(p.id)}, ${q(key)}, ${q(`${p.translations.uk.displayName} — демонстраційне художнє зображення`)}, ${q(`${p.translations.ru.displayName} — демонстрационное художественное изображение`)}, ${q(catalog.media.rights)}, ${q(catalog.media.provenance)}, 'demo_only', true, 'approved'`,
+    `insert into public.media (profile_id, storage_key, alt_uk, rights_statement, provenance, consent_scope, is_artistic, status)`,
+    `select ${q(p.id)}, ${q(key)}, ${q(`${p.translations.uk.displayName} — демонстраційне художнє зображення`)}, ${q(catalog.media.rights)}, ${q(catalog.media.provenance)}, 'demo_only', true, 'approved'`,
     `where not exists (select 1 from public.media where profile_id = ${q(p.id)} and storage_key = ${q(key)});`,
   );
 }

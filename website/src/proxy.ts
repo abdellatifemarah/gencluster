@@ -4,8 +4,8 @@ import { defaultLocale, isLocale, LOCALE_COOKIE } from "@/i18n/config";
 import { isBackendConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/env";
 
 /**
- * Locale strategy: every page lives under /uk/... or /ru/.... A URL without a locale
- * is redirected to the visitor's last chosen language (cookie), else Ukrainian.
+ * Locale strategy: every page lives under /uk/.... A URL without the locale
+ * segment is redirected to it.
  * When Supabase is configured this also refreshes the session cookie.
  */
 export async function proxy(request: NextRequest) {
@@ -15,7 +15,9 @@ export async function proxy(request: NextRequest) {
   if (!isLocale(first)) {
     const saved = request.cookies.get(LOCALE_COOKIE)?.value;
     const url = request.nextUrl.clone();
-    url.pathname = `/${isLocale(saved) ? saved : defaultLocale}${pathname === "/" ? "" : pathname}`;
+    // Links from the retired Russian version land on the same Ukrainian page.
+    const rest = first === "ru" ? pathname.slice(3) || "/" : pathname;
+    url.pathname = `/${isLocale(saved) ? saved : defaultLocale}${rest === "/" ? "" : rest}`;
     return NextResponse.redirect(url);
   }
 

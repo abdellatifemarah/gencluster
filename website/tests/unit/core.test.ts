@@ -4,7 +4,6 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import catalog from "../../content/demo-catalog.json";
 import manifest from "../../public/hero/manifest.json";
-import ru from "@/i18n/ru";
 import uk from "@/i18n/uk";
 import { href, switchLocalePath } from "@/i18n/config";
 import { demoRepository, getHeroPeople, searchCatalog } from "@/lib/data/demo";
@@ -32,7 +31,7 @@ describe("partial dates", () => {
     expect(formatPartialDate(UNKNOWN_DATE, uk)).toBe("невідомо");
     expect(formatPartialDate(toPartialDate(1990), uk)).toBe("1990");
     expect(formatPartialDate(toPartialDate(1990, 4), uk)).toBe("квітень 1990");
-    expect(formatPartialDate(toPartialDate(1871, 2, 25), ru)).toBe("25 февраля 1871");
+    expect(formatPartialDate(toPartialDate(1871, 2, 25), uk)).toBe("25 лютого 1871");
     expect(formatLifespan(UNKNOWN_DATE, toPartialDate(2023))).toBe("? — 2023");
     expect(formatLifespan(UNKNOWN_DATE, UNKNOWN_DATE)).toBe("");
   });
@@ -63,8 +62,8 @@ describe("translations", () => {
       ? Object.entries(o).flatMap(([k, v]) => keys(v, `${prefix}${k}.`))
       : [prefix.slice(0, -1)];
 
-  it("Russian has exactly the same keys as Ukrainian and no empty strings", () => {
-    expect(keys(ru).sort()).toEqual(keys(uk).sort());
+  it("the dictionary has no empty strings", () => {
+    expect(keys(uk).length).toBeGreaterThan(50);
     const empty = (o: unknown): boolean =>
       typeof o === "string"
         ? o.trim() === ""
@@ -74,23 +73,22 @@ describe("translations", () => {
             ? Object.values(o).some(empty)
             : false;
     expect(empty(uk)).toBe(false);
-    expect(empty(ru)).toBe(false);
   });
 
   it("does not carry the unverified claim from the mock-up", () => {
-    expect(JSON.stringify([uk, ru]).toLowerCase()).not.toMatch(/мільйон|миллион/);
+    expect(JSON.stringify(uk).toLowerCase()).not.toMatch(/мільйон|миллион/);
   });
 
   it("builds and switches locale paths", () => {
-    expect(href("ru", "/heritage")).toBe("/ru/heritage");
+    expect(href("uk", "/heritage")).toBe("/uk/heritage");
     expect(href("uk")).toBe("/uk");
-    expect(switchLocalePath("/uk/people/ivan-franko", "ru")).toBe("/ru/people/ivan-franko");
-    expect(switchLocalePath("/uk", "ru")).toBe("/ru");
+    expect(switchLocalePath("/people/ivan-franko", "uk")).toBe("/uk/people/ivan-franko");
+    expect(switchLocalePath("/uk", "uk")).toBe("/uk");
   });
 
-  it("names every region in both languages with a unique ISO code", () => {
+  it("names every region with a unique ISO code", () => {
     expect(new Set(REGIONS.map((r) => r.code)).size).toBe(REGIONS.length);
-    expect(REGIONS.every((r) => /^UA-\d\d$/.test(r.code) && r.uk && r.ru)).toBe(true);
+    expect(REGIONS.every((r) => /^UA-\d\d$/.test(r.code) && r.uk)).toBe(true);
   });
 });
 
@@ -103,15 +101,15 @@ describe("demo catalog", () => {
   it("searches like the database function", () => {
     const slugs = (r: { items: { slug: string }[] }) => r.items.map((p) => p.slug);
     expect(slugs(searchCatalog({ q: "франк" }, "uk"))).toEqual(["ivan-franko"]);
-    expect(slugs(searchCatalog({ q: "Украинка" }, "ru"))).toEqual(["lesya-ukrainka"]);
+    expect(slugs(searchCatalog({ q: "українка" }, "uk"))).toEqual(["lesya-ukrainka"]);
     expect(slugs(searchCatalog({ region: "UA-46" }, "uk"))).toEqual(["ivan-franko"]);
     expect(slugs(searchCatalog({ yearFrom: 1920, yearTo: 1990 }, "uk"))).toEqual(["vasyl-stus", "mykhailo-hrushevsky"]);
     expect(searchCatalog({ q: "%" }, "uk").total).toBe(0);
   });
 
   it("returns approved relations on both sides and null for unknown slugs", async () => {
-    const franko = await demoRepository.getBySlug("ivan-franko", "ru");
-    expect(franko?.displayName).toBe("Иван Франко");
+    const franko = await demoRepository.getBySlug("ivan-franko", "uk");
+    expect(franko?.displayName).toBe("Іван Франко");
     expect(franko?.relations.map((r) => r.slug)).toEqual(["lesya-ukrainka", "mykhailo-hrushevsky"]);
     expect((await demoRepository.getBySlug("lesya-ukrainka", "uk"))?.relations.map((r) => r.slug)).toEqual([
       "ivan-franko",

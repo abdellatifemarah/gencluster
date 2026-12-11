@@ -1,6 +1,6 @@
 # GENCLUSTER | Ukraine
 
-Bilingual (Ukrainian default, Russian optional) memorial and cultural heritage web
+Ukrainian-language memorial and cultural heritage web
 platform. Every person is one star; approved relationships form constellations.
 
 ## What is in this folder

@@ -1,10 +1,10 @@
 # GENCLUSTER | Ukraine — Phase 1 website
 
-Bilingual (Ukrainian default, Russian optional) memorial and cultural heritage platform.
+Ukrainian-language memorial and cultural heritage platform.
 Next.js 16 (App Router, TypeScript, React 19) · Three.js hero · Supabase (PostgreSQL, Auth,
 Storage).
 
-**Status: runnable Phase 1 codebase, not deployed, not production-ready.** See
+**Status: Phase 1 codebase, deployed at https://gencluster.vercel.app with demo content.** See
 [`HANDOFF_REPORT.md`](HANDOFF_REPORT.md) for what was verified, what was not, and what
 blocks launch.
 
@@ -50,10 +50,10 @@ scripts/                       build-portraits.mjs, build-seed.mjs
 supabase/migrations/           0001 schema · 0002 access (RLS) · 0003 workflow · 0004 storage
 supabase/seed.sql              Generated demo heritage catalog
 src/proxy.ts                   Locale redirect + session refresh
-src/app/[lang]/                All pages, under /uk and /ru
+src/app/[lang]/                All pages, under /uk
 src/app/auth/callback/         Completes the emailed sign-in link
 src/components/hero/           timeline.ts (pure), engine.ts (WebGL), Hero.tsx
-src/i18n/                      uk.ts, ru.ts dictionaries
+src/i18n/                      uk.ts dictionary
 src/lib/                       data access, actions, validation, dates, star, media
 tests/unit · tests/db · tests/e2e
 docs/                          Screenshots, recording, measured performance, asset pipeline
@@ -61,9 +61,9 @@ docs/                          Screenshots, recording, measured performance, ass
 
 ## Routes and locale strategy
 
-Every page lives under a locale prefix: `/uk/...` (default) and `/ru/...`. A URL without a
-prefix redirects to the visitor's last chosen language (cookie `gc_locale`), otherwise
-Ukrainian. The language switch keeps the current page and query.
+Every page lives under `/uk/...`. A URL without the prefix redirects to it, and old `/ru/...`
+links land on the same Ukrainian page. The site is Ukrainian only; the locale segment and
+the database's per-language columns stay so another language can be added later.
 
 `/` home · `/heritage` · `/memorial` · `/memory` · `/people/[slug]` · `/submit` ·
 `/sign-in` · `/account` · `/admin` · `/about` · `/privacy` · `/terms` · `/contact`
@@ -190,7 +190,6 @@ rate limits, and complete the launch blockers in `HANDOFF_REPORT.md`.
 | Logo, waves, icons, orbit | Drawn as original vector / procedural graphics in this codebase | Original work |
 | Fonts: Manrope, Cormorant Garamond | npm `@fontsource*` packages, self-hosted | SIL Open Font License |
 | Heritage biographies (uk) | Written for the demo from widely documented facts | Needs editorial fact-check |
-| Russian interface and biographies | Written by the development team | Needs independent native review |
 | Quotation on the homepage | Lesya Ukrainka, «Лісова пісня» (1911) | Wording and attribution to be checked against a printed edition |
 | Source citations on demo profiles | Encyclopedia article titles, no links | To be verified and linked by an editor |
 | Demo relationships (2) | Documented professional links between historical figures | Demo; editor to confirm |
@@ -206,8 +205,6 @@ rate limits, and complete the launch blockers in `HANDOFF_REPORT.md`.
 - Moderators see the author's id, not their email; replies go through the moderator
   message shown in the contributor's account. No email notifications are sent.
 - Search is substring matching on names; no fuzzy or full-text search yet.
-- Russian translations of a newly approved profile are optional; missing ones fall back to
-  Ukrainian with a visible notice.
 
 ## Phase 2 extension points
 

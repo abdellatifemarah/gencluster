@@ -176,14 +176,12 @@ export function parseSubmissionForm(f: Fields): ParsedSubmission {
     biography: text(f, "biography_uk", 20000),
     city_label: text(f, "city_uk", 200),
   };
-  const ruName = text(f, "display_name_ru", 200);
 
   const targetSlug = text(f, "target_slug", 120).toLowerCase();
   const otherSlug = text(f, "other_slug", 120).toLowerCase();
 
   if (kind === "profile") {
     const translations: Record<string, unknown> = { uk };
-    if (ruName) translations.ru = { display_name: ruName };
     const payload: Record<string, unknown> = {
       category: "memorial",
       name_original: nameOriginal,

@@ -84,19 +84,11 @@ export function HeaderNav({ locale, labels }: { locale: Locale; labels: NavLabel
             </li>
           ))}
         </ul>
-        <Suspense
-          fallback={
-            <div className="lang-switch" role="group" aria-label={labels.language}>
-              {locales.map((l) => (
-                <Link key={l} href={href(l)} aria-current={l === locale ? "true" : undefined}>
-                  {localeLabel[l]}
-                </Link>
-              ))}
-            </div>
-          }
-        >
-          <LocaleLinks locale={locale} label={labels.language} />
-        </Suspense>
+        {locales.length > 1 && (
+          <Suspense fallback={null}>
+            <LocaleLinks locale={locale} label={labels.language} />
+          </Suspense>
+        )}
         <Link className="account-link" href={href(locale, labels.account.path)}>
           <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <circle cx="15" cy="15" r="14" stroke="currentColor" strokeWidth="1" />

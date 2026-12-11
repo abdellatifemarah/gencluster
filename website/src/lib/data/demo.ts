@@ -16,13 +16,10 @@ import type {
 type CatalogProfile = (typeof catalog.profiles)[number];
 
 const stars = assignStars(catalog.profiles.map((p) => p.id));
-const other = (l: Locale): Locale => (l === "uk" ? "ru" : "uk");
 
 function pickText(p: CatalogProfile, locale: Locale) {
   const t = p.translations as Partial<Record<Locale, CatalogProfile["translations"]["uk"]>>;
-  if (t[locale]) return { text: t[locale], textLocale: locale };
-  const alt = other(locale);
-  return t[alt] ? { text: t[alt], textLocale: alt } : { text: null, textLocale: null };
+  return t[locale] ? { text: t[locale], textLocale: locale } : { text: null, textLocale: null };
 }
 
 function toSummary(p: CatalogProfile, locale: Locale): ProfileSummary {
@@ -42,14 +39,11 @@ function toSummary(p: CatalogProfile, locale: Locale): ProfileSummary {
     isDemo: true,
     star: stars.get(p.id)!,
     textLocale,
-    portrait: { src: `/hero/${p.slug}.webp`, alt: artAlt(name, locale), artistic: true },
+    portrait: { src: `/hero/${p.slug}.webp`, alt: artAlt(name), artistic: true },
   };
 }
 
-const artAlt = (name: string, locale: Locale) =>
-  locale === "ru"
-    ? `${name} — демонстрационное художественное изображение`
-    : `${name} — демонстраційне художнє зображення`;
+const artAlt = (name: string) => `${name} — демонстраційне художнє зображення`;
 
 /** Same matching rules as public.search_profiles() in the database. */
 export function searchCatalog(params: SearchParams, locale: Locale) {

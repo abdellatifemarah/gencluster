@@ -13,7 +13,6 @@ const ready = { timeout: 20_000 };
 test("screenshots at the reference sizes", async ({ page }) => {
   for (const [name, width, height, url] of [
     ["home-1536x864-uk", 1536, 864, "/uk"],
-    ["home-1536x864-ru", 1536, 864, "/ru"],
     ["home-1440x900-uk", 1440, 900, "/uk"],
     ["home-768x1024-uk", 768, 1024, "/uk"],
     ["home-390x844-uk", 390, 844, "/uk"],

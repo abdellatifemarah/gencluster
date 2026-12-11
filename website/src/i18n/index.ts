@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "./config";
-import ru from "./ru";
 import uk, { type Dictionary } from "./uk";
 
-const dictionaries: Record<Locale, Dictionary> = { uk, ru };
+const dictionaries: Record<Locale, Dictionary> = { uk };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

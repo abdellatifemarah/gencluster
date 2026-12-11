@@ -87,13 +87,13 @@ describe("public reads", () => {
     ).toMatch(/permission denied/);
   });
 
-  it("searches by name in either language, region and year, without wildcard injection", async () => {
+  it("searches by name, region and year, without wildcard injection", async () => {
     const names = (rows: Record<string, unknown>[]) => rows.map((r) => r.slug);
     await ctx.as("anon", async (q) => {
       expect(names(await q("select * from public.search_profiles('heritage', 'франк')"))).toEqual(["ivan-franko"]);
-      expect(
-        names(await q("select * from public.search_profiles('heritage', 'Украинка', null, null, null, 'ru')")),
-      ).toEqual(["lesya-ukrainka"]);
+      expect(names(await q("select * from public.search_profiles('heritage', 'українка')"))).toEqual([
+        "lesya-ukrainka",
+      ]);
       expect(names(await q("select * from public.search_profiles('heritage', '%')"))).toEqual([]);
       expect(names(await q("select * from public.search_profiles('heritage', '_')"))).toEqual([]);
       expect(names(await q("select * from public.search_profiles('heritage', null, 'UA-46')"))).toEqual([
@@ -103,18 +103,15 @@ describe("public reads", () => {
         "vasyl-stus",
         "mykhailo-hrushevsky",
       ]);
-      const ru = await q(
-        "select display_name, translation_locale from public.search_profiles('heritage', 'Стус', null, null, null, 'ru')",
-      );
-      expect(ru[0]).toMatchObject({ display_name: "Василий Стус", translation_locale: "ru" });
     });
   });
 
   it("falls back to the other language when a translation is not reviewed", async () => {
     const id = await slugId("vasyl-stus");
-    await ctx.owner("update public.profile_translations set reviewed = false where profile_id = $1 and locale = 'ru'", [
-      id,
-    ]);
+    await ctx.owner(
+      "insert into public.profile_translations (profile_id, locale, display_name, reviewed) values ($1, 'ru', 'Unreviewed draft', false)",
+      [id],
+    );
     const rows = await ctx.as("anon", (q) => q("select public.get_profile('vasyl-stus', 'ru') as p"));
     expect((rows[0].p as { translation: { locale: string } }).translation.locale).toBe("uk");
     const direct = await ctx.as("anon", (q) =>

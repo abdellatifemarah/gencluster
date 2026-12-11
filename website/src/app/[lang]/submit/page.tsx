@@ -54,7 +54,6 @@ export default async function SubmitPage({ params, searchParams }: PageProps<"/[
   const p = draft?.payload ?? {};
   const src = kind === "correction" ? obj(p.changes) : p;
   const uk = obj(obj(src.translations).uk);
-  const ru = obj(obj(src.translations).ru);
   const birth = obj(src.birth);
   const death = obj(src.death);
   const sources = (Array.isArray(src.sources) ? (src.sources as Json[]) : [])
@@ -125,19 +124,6 @@ export default async function SubmitPage({ params, searchParams }: PageProps<"/[
           defaultValue={s(uk.display_name)}
         />
       </div>
-      {kind === "profile" && (
-        <div className="field">
-          <label htmlFor="display_name_ru">{t.submit.displayNameRu}</label>
-          <input
-            className="input"
-            id="display_name_ru"
-            name="display_name_ru"
-            maxLength={200}
-            lang="ru"
-            defaultValue={s(ru.display_name)}
-          />
-        </div>
-      )}
       {dateFields("birth", t.submit.birth, birth)}
       {dateFields("death", t.submit.death, death)}
       <p className="hint">{t.submit.dateHint}</p>
