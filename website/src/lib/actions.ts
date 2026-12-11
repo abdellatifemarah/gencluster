@@ -46,20 +46,52 @@ export async function signInAction(_prev: ActionState, formData: FormData): Prom
   if (!isEmail(email)) return fail("invalid_email");
 
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!allowRequest(`signin:${ip}`, 5, 10 * 60_000) || !allowRequest(`signin:${email}`, 3, 10 * 60_000)) {
+  if (!allowRequest(`signin:${ip}`, 30, 10 * 60_000) || !allowRequest(`signin:${email}`, 10, 10 * 60_000)) {
     return fail("rate_limited");
   }
 
   const supabase = await getSupabase();
   if (!supabase) return fail("backend_not_configured");
   const next = `/${locale}/account`;
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${await requestOrigin()}/auth/callback?next=${encodeURIComponent(next)}` },
-  });
-  if (error?.status === 429) return fail("rate_limited");
-  // Any other outcome gets the same answer, so the form never reveals which addresses exist.
-  return { ok: true, message: "sent" };
+  const op = str(formData, "op", 10);
+
+  if (op === "link") {
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: `${await requestOrigin()}/auth/callback?next=${encodeURIComponent(next)}`,
+      },
+    });
+    if (error?.status === 429) return fail("rate_limited");
+    // Any other outcome gets the same answer, so the form never reveals which addresses exist.
+    return { ok: true, message: "sent" };
+  }
+
+  // Passwords are not trimmed: spaces can be part of one.
+  const raw = formData.get("password");
+  const password = typeof raw === "string" ? raw : "";
+  if (op === "signup") {
+    if (password.length < 8 || password.length > 72) return fail("weak_password");
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: `${await requestOrigin()}/auth/callback?next=${encodeURIComponent(next)}` },
+    });
+    if (error?.status === 429) return fail("rate_limited");
+    if (error?.code === "weak_password") return fail("weak_password");
+    if (error?.code === "user_already_exists") return fail("account_exists");
+    if (error) return fail("generic");
+    // No session means the project asks new users to confirm their address first.
+    if (!data.session) return { ok: true, message: "confirm" };
+  } else {
+    if (!password) return fail("invalid_credentials");
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error?.status === 429) return fail("rate_limited");
+    if (error) return fail(error.code === "email_not_confirmed" ? "email_not_confirmed" : "invalid_credentials");
+  }
+  revalidatePath("/", "layout");
+  redirect(next);
 }
 
 export async function signOutAction(formData: FormData): Promise<void> {
