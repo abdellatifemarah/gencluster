@@ -170,19 +170,31 @@ test.describe("homepage hero", () => {
 });
 
 test.describe("languages", () => {
-  test("the site is Ukrainian only; old /ru links land on the Ukrainian page", async ({ page }) => {
+  test("Ukrainian by default; English persists and translates the interface; old /ru links still work", async ({
+    page,
+  }) => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/uk$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "uk");
-    await expect(page.locator(".lang-switch")).toHaveCount(0);
-    await page.goto("/ru/people/ivan-franko");
-    await expect(page).toHaveURL(/\/uk\/people\/ivan-franko$/);
-    await expect(page.locator("h1")).toContainText("Іван Франко");
-    await page.goto("/ru");
-    await expect(page).toHaveURL(/\/uk$/);
+    await page.goto("/uk/people/ivan-franko");
+    await page.getByTestId("lang-en").click();
+    await expect(page).toHaveURL(/\/en\/people\/ivan-franko$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("h1")).toContainText("Ivan Franko");
+    await expect(page.getByTestId("born")).toHaveText("27 August 1856");
+    await page.getByRole("link", { name: "Universe of memory" }).click();
+    await expect(page).toHaveURL(/\/en\/memory$/);
+    await page.goto("/"); // remembered
+    await expect(page).toHaveURL(/\/en$/);
+    await expect(page.locator(".hero-title")).toContainText("who shaped");
+    await expect(page.locator("main")).not.toContainText(/[А-Яа-яІіЇїЄє]/);
     await page.goto("/heritage?q=x");
-    await expect(page).toHaveURL(/\/uk\/heritage\?q=x$/);
-    await expect(page.getByRole("status")).toHaveText("За цим запитом нічого не знайдено.");
+    await expect(page).toHaveURL(/\/en\/heritage\?q=x$/);
+    await expect(page.getByRole("status")).toHaveText("Nothing matches your search.");
+    await page.goto("/ru/people/ivan-franko");
+    await expect(page).toHaveURL(/\/en\/people\/ivan-franko$/);
+    await page.getByTestId("lang-uk").click();
+    await expect(page.locator("h1")).toContainText("Іван Франко");
   });
 
   test("unknown pages get a localized 404", async ({ page }) => {
@@ -191,6 +203,8 @@ test.describe("languages", () => {
       expect(res?.status()).toBe(404);
       await expect(page.locator("h1")).toHaveText("Сторінку не знайдено");
     }
+    await page.goto("/en/people/nobody-here");
+    await expect(page.locator("h1")).toHaveText("Page not found");
   });
 });
 
@@ -271,7 +285,7 @@ test.describe("demo mode never fakes a write", () => {
   });
 
   test("legal pages are marked as drafts and the contact page admits it has no address yet", async ({ page }) => {
-    for (const path of ["/uk/privacy", "/uk/terms"]) {
+    for (const path of ["/uk/privacy", "/en/terms"]) {
       await page.goto(path);
       await expect(page.getByTestId("legal-draft")).toBeVisible();
     }
@@ -288,6 +302,8 @@ test.describe("responsive and keyboard", () => {
       await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
       for (const path of [
         "/uk",
+        "/en",
+        "/en/people/lesya-ukrainka",
         "/uk/heritage",
         "/uk/memory",
         "/uk/people/lesya-ukrainka",

@@ -94,6 +94,12 @@ describe("public reads", () => {
       expect(names(await q("select * from public.search_profiles('heritage', 'українка')"))).toEqual([
         "lesya-ukrainka",
       ]);
+      expect(names(await q("select * from public.search_profiles('heritage', 'franko')"))).toEqual(["ivan-franko"]);
+      const en = await q(
+        "select display_name, translation_locale, portrait_alt from public.search_profiles('heritage', 'Stus', null, null, null, 'en')",
+      );
+      expect(en[0]).toMatchObject({ display_name: "Vasyl Stus", translation_locale: "en" });
+      expect(String(en[0].portrait_alt)).toMatch(/illustrative artwork/);
       expect(names(await q("select * from public.search_profiles('heritage', '%')"))).toEqual([]);
       expect(names(await q("select * from public.search_profiles('heritage', '_')"))).toEqual([]);
       expect(names(await q("select * from public.search_profiles('heritage', null, 'UA-46')"))).toEqual([
@@ -117,7 +123,7 @@ describe("public reads", () => {
     const direct = await ctx.as("anon", (q) =>
       q("select locale from public.profile_translations where profile_id = $1", [id]),
     );
-    expect(direct.map((r) => r.locale)).toEqual(["uk"]);
+    expect(direct.map((r) => r.locale).sort()).toEqual(["en", "uk"]); // the unreviewed row stays hidden
     await ctx.owner("update public.profile_translations set reviewed = true where profile_id = $1", [id]);
   });
 });

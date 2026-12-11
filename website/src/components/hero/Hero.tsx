@@ -309,8 +309,8 @@ export function Hero({ people, startIndex, count, profileBase, labels }: Props) 
           <p className="hero-summary">{person.summary}</p>
           {person.quote && (
             <figure className="hero-quote">
-              <blockquote lang="uk">
-                <p>«{person.quote.text}»</p>
+              <blockquote lang={person.quote.lang}>
+                <p>{person.quote.lang === "en" ? `“${person.quote.text}”` : `«${person.quote.text}»`}</p>
               </blockquote>
               <figcaption>{person.quote.attribution}</figcaption>
             </figure>

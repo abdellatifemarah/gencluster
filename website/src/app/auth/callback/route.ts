@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const requested = url.searchParams.get("next") ?? "";
   // Only local paths under a locale are allowed as a destination (no open redirect).
-  const next = /^\/(uk)(\/[a-z0-9\-/]*)?$/.test(requested) ? requested : `/${defaultLocale}/account`;
+  const next = /^\/(uk|en)(\/[a-z0-9\-/]*)?$/.test(requested) ? requested : `/${defaultLocale}/account`;
   const failure = new URL(`/${next.split("/")[1]}/sign-in?error=1`, url.origin);
 
   const supabase = await getSupabase();

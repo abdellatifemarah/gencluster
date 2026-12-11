@@ -19,7 +19,8 @@ const stars = assignStars(catalog.profiles.map((p) => p.id));
 
 function pickText(p: CatalogProfile, locale: Locale) {
   const t = p.translations as Partial<Record<Locale, CatalogProfile["translations"]["uk"]>>;
-  return t[locale] ? { text: t[locale], textLocale: locale } : { text: null, textLocale: null };
+  if (t[locale]) return { text: t[locale], textLocale: locale };
+  return t.uk ? { text: t.uk, textLocale: "uk" as Locale } : { text: null, textLocale: null };
 }
 
 function toSummary(p: CatalogProfile, locale: Locale): ProfileSummary {
@@ -39,11 +40,12 @@ function toSummary(p: CatalogProfile, locale: Locale): ProfileSummary {
     isDemo: true,
     star: stars.get(p.id)!,
     textLocale,
-    portrait: { src: `/hero/${p.slug}.webp`, alt: artAlt(name), artistic: true },
+    portrait: { src: `/hero/${p.slug}.webp`, alt: artAlt(name, locale), artistic: true },
   };
 }
 
-const artAlt = (name: string) => `${name} — демонстраційне художнє зображення`;
+const artAlt = (name: string, locale: Locale) =>
+  locale === "en" ? `${name} — illustrative artwork for demonstration` : `${name} — демонстраційне художнє зображення`;
 
 /** Same matching rules as public.search_profiles() in the database. */
 export function searchCatalog(params: SearchParams, locale: Locale) {
@@ -117,10 +119,16 @@ export function getHeroPeople(locale: Locale): { people: HeroPerson[]; startInde
       slug: p.slug,
       hasProfile: true,
       displayName: s.displayName,
-      label: p.heroLabel[locale],
+      label: p.heroLabel[locale] ?? p.heroLabel.uk,
       years: formatLifespan(s.birth, s.death),
       summary: s.summary ?? "",
-      quote: quote ? { text: quote.text, attribution: quote.attribution[locale] } : null,
+      quote: quote
+        ? {
+            text: quote.text[locale] ?? quote.text.uk,
+            attribution: quote.attribution[locale] ?? quote.attribution.uk,
+            lang: quote.text[locale] ? locale : "uk",
+          }
+        : null,
       thumb: asset.thumb,
       image: asset.image,
       bin: asset.bin,

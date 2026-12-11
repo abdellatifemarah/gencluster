@@ -33,7 +33,14 @@ export type Actor = keyof typeof USERS | "anon";
 export async function createDb(options: { seed?: boolean } = {}) {
   const db = new PGlite();
   await db.exec(PRELUDE);
-  for (const file of ["0001_schema.sql", "0002_access.sql", "0003_workflow.sql"]) {
+  // 0004 (storage) needs Supabase itself; everything else runs here.
+  for (const file of [
+    "0001_schema.sql",
+    "0002_access.sql",
+    "0003_workflow.sql",
+    "0005_locale_en.sql",
+    "0006_english.sql",
+  ]) {
     await db.exec(fs.readFileSync(path.join(dir, "migrations", file), "utf8"));
   }
   if (options.seed) await db.exec(fs.readFileSync(path.join(dir, "seed.sql"), "utf8"));

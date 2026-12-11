@@ -4,8 +4,8 @@ import { defaultLocale, isLocale, LOCALE_COOKIE } from "@/i18n/config";
 import { isBackendConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/env";
 
 /**
- * Locale strategy: every page lives under /uk/.... A URL without the locale
- * segment is redirected to it.
+ * Locale strategy: every page lives under /uk/... or /en/.... A URL without a locale
+ * is redirected to the visitor's last chosen language (cookie), else Ukrainian.
  * When Supabase is configured this also refreshes the session cookie.
  */
 export async function proxy(request: NextRequest) {

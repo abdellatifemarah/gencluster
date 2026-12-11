@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import catalog from "../../content/demo-catalog.json";
 import manifest from "../../public/hero/manifest.json";
+import en from "@/i18n/en";
 import uk from "@/i18n/uk";
 import { href, switchLocalePath } from "@/i18n/config";
 import { demoRepository, getHeroPeople, searchCatalog } from "@/lib/data/demo";
@@ -32,6 +33,8 @@ describe("partial dates", () => {
     expect(formatPartialDate(toPartialDate(1990), uk)).toBe("1990");
     expect(formatPartialDate(toPartialDate(1990, 4), uk)).toBe("квітень 1990");
     expect(formatPartialDate(toPartialDate(1871, 2, 25), uk)).toBe("25 лютого 1871");
+    expect(formatPartialDate(toPartialDate(1871, 2, 25), en)).toBe("25 February 1871");
+    expect(formatPartialDate(toPartialDate(2023, 3), en)).toBe("March 2023");
     expect(formatLifespan(UNKNOWN_DATE, toPartialDate(2023))).toBe("? — 2023");
     expect(formatLifespan(UNKNOWN_DATE, UNKNOWN_DATE)).toBe("");
   });
@@ -62,8 +65,8 @@ describe("translations", () => {
       ? Object.entries(o).flatMap(([k, v]) => keys(v, `${prefix}${k}.`))
       : [prefix.slice(0, -1)];
 
-  it("the dictionary has no empty strings", () => {
-    expect(keys(uk).length).toBeGreaterThan(50);
+  it("English has exactly the same keys as Ukrainian and no empty strings", () => {
+    expect(keys(en).sort()).toEqual(keys(uk).sort());
     const empty = (o: unknown): boolean =>
       typeof o === "string"
         ? o.trim() === ""
@@ -73,22 +76,25 @@ describe("translations", () => {
             ? Object.values(o).some(empty)
             : false;
     expect(empty(uk)).toBe(false);
+    expect(empty(en)).toBe(false);
+    expect(JSON.stringify(en)).not.toMatch(/[А-Яа-яІіЇїЄє]/);
   });
 
   it("does not carry the unverified claim from the mock-up", () => {
-    expect(JSON.stringify(uk).toLowerCase()).not.toMatch(/мільйон|миллион/);
+    expect(JSON.stringify([uk, en]).toLowerCase()).not.toMatch(/мільйон|миллион|million/);
   });
 
   it("builds and switches locale paths", () => {
     expect(href("uk", "/heritage")).toBe("/uk/heritage");
     expect(href("uk")).toBe("/uk");
-    expect(switchLocalePath("/people/ivan-franko", "uk")).toBe("/uk/people/ivan-franko");
-    expect(switchLocalePath("/uk", "uk")).toBe("/uk");
+    expect(href("en", "/heritage")).toBe("/en/heritage");
+    expect(switchLocalePath("/uk/people/ivan-franko", "en")).toBe("/en/people/ivan-franko");
+    expect(switchLocalePath("/uk", "en")).toBe("/en");
   });
 
   it("names every region with a unique ISO code", () => {
     expect(new Set(REGIONS.map((r) => r.code)).size).toBe(REGIONS.length);
-    expect(REGIONS.every((r) => /^UA-\d\d$/.test(r.code) && r.uk)).toBe(true);
+    expect(REGIONS.every((r) => /^UA-\d\d$/.test(r.code) && r.uk && r.en)).toBe(true);
   });
 });
 
@@ -108,8 +114,8 @@ describe("demo catalog", () => {
   });
 
   it("returns approved relations on both sides and null for unknown slugs", async () => {
-    const franko = await demoRepository.getBySlug("ivan-franko", "uk");
-    expect(franko?.displayName).toBe("Іван Франко");
+    const franko = await demoRepository.getBySlug("ivan-franko", "en");
+    expect(franko?.displayName).toBe("Ivan Franko");
     expect(franko?.relations.map((r) => r.slug)).toEqual(["lesya-ukrainka", "mykhailo-hrushevsky"]);
     expect((await demoRepository.getBySlug("lesya-ukrainka", "uk"))?.relations.map((r) => r.slug)).toEqual([
       "ivan-franko",

@@ -1,5 +1,5 @@
 {
-  "notice": "DEMO CATALOG. Heritage entries contain only widely documented facts and are labelled as demo in the UI. Texts and the Russian translations still need editorial and independent language review before launch. The memorial section is intentionally empty: no war casualty may be invented.",
+  "notice": "DEMO CATALOG. Heritage entries contain only widely documented facts and are labelled as demo in the UI. Texts still need editorial review before launch. The memorial section is intentionally empty: no war casualty may be invented.",
   "heroStartSlug": "lesya-ukrainka",
   "profiles": [
     {
@@ -19,7 +19,8 @@
       },
       "regionCode": "UA-71",
       "heroLabel": {
-        "uk": "Т. Шевченко"
+        "uk": "Т. Шевченко",
+        "en": "T. Shevchenko"
       },
       "translations": {
         "uk": {
@@ -27,6 +28,12 @@
           "summary": "Поет, художник, автор «Кобзаря».",
           "biography": "Народився в селі Моринці в родині кріпаків; 1838 року був викуплений з кріпацтва. Навчався в Імператорській академії мистецтв у Санкт-Петербурзі. 1840 року вийшла перша збірка його поезій «Кобзар».\n\n1847 року заарештований у справі Кирило-Мефодіївського братства й на десять років відправлений у солдати із забороною писати й малювати. Помер у Санкт-Петербурзі; перепохований на Чернечій горі поблизу Канева.",
           "cityLabel": "Моринці, нині Черкаська область"
+        },
+        "en": {
+          "displayName": "Taras Shevchenko",
+          "summary": "Poet and painter, author of the Kobzar.",
+          "biography": "Born into a family of serfs in the village of Moryntsi, he was bought out of serfdom in 1838 and went on to study at the Imperial Academy of Arts in St Petersburg. His first collection of poems, the Kobzar, appeared in 1840.\n\nIn 1847 he was arrested over his ties to the Brotherhood of Saints Cyril and Methodius and sent into the army for ten years, forbidden to write or paint. He died in St Petersburg and was reburied on Chernecha Hill near Kaniv.",
+          "cityLabel": "Moryntsi, now Cherkasy Oblast"
         }
       },
       "sources": [
@@ -54,7 +61,8 @@
       },
       "regionCode": null,
       "heroLabel": {
-        "uk": "М. Грушевський"
+        "uk": "М. Грушевський",
+        "en": "M. Hrushevsky"
       },
       "translations": {
         "uk": {
@@ -62,6 +70,12 @@
           "summary": "Історик, голова Української Центральної Ради.",
           "biography": "Народився в місті Холм. Автор багатотомної «Історії України-Руси». У 1897–1913 роках очолював Наукове товариство імені Шевченка у Львові.\n\nУ 1917–1918 роках був головою Української Центральної Ради. Помер у Кисловодську; похований на Байковому кладовищі в Києві.",
           "cityLabel": "Холм (нині Хелм, Польща)"
+        },
+        "en": {
+          "displayName": "Mykhailo Hrushevsky",
+          "summary": "Historian, head of the Ukrainian Central Rada.",
+          "biography": "Born in the town of Kholm, he wrote the multi-volume History of Ukraine-Rus. From 1897 to 1913 he led the Shevchenko Scientific Society in Lviv.\n\nIn 1917–1918 he headed the Ukrainian Central Rada. He died in Kislovodsk and is buried at Baikove Cemetery in Kyiv.",
+          "cityLabel": "Kholm (now Chełm, Poland)"
         }
       },
       "sources": [
@@ -89,14 +103,19 @@
       },
       "regionCode": "UA-18",
       "heroLabel": {
-        "uk": "Леся Українка"
+        "uk": "Леся Українка",
+        "en": "Lesya Ukrainka"
       },
       "heroQuote": {
-        "text": "Я в серці маю те, що не вмирає…",
-        "attribution": {
-          "uk": "«Лісова пісня», 1911"
+        "text": {
+          "uk": "Я в серці маю те, що не вмирає…",
+          "en": "I carry in my heart that which does not die."
         },
-        "status": "Quoted in the original Ukrainian in both locales. Wording and attribution must be checked against a printed edition by the editor before launch."
+        "attribution": {
+          "uk": "«Лісова пісня», 1911",
+          "en": "The Forest Song, 1911 (translated)"
+        },
+        "status": "Ukrainian wording and attribution must be checked against a printed edition before launch. The English line is a working translation made for this site, not a published one."
       },
       "translations": {
         "uk": {
@@ -104,6 +123,12 @@
           "summary": "Поетеса, мислителька, символ незламності духу.",
           "biography": "Справжнє ім'я — Лариса Петрівна Косач. Народилася в Новограді-Волинському (нині Звягель). Поетеса, драматургиня й перекладачка; авторка драми-феєрії «Лісова пісня» (1911), драм «Камінний господар» і «Бояриня».\n\nБільшу частину життя боролася з туберкульозом. Померла в Сурамі (Грузія); похована на Байковому кладовищі в Києві.",
           "cityLabel": "Новоград-Волинський (нині Звягель), Житомирська область"
+        },
+        "en": {
+          "displayName": "Lesya Ukrainka",
+          "summary": "Poet and thinker, a symbol of an unbreakable spirit.",
+          "biography": "Born Larysa Petrivna Kosach in Novohrad-Volynskyi (now Zviahel), she was a poet, playwright and translator. She wrote the fairy drama The Forest Song (1911) and the plays The Stone Host and The Noblewoman.\n\nShe fought tuberculosis for most of her life. She died in Surami, Georgia, and is buried at Baikove Cemetery in Kyiv.",
+          "cityLabel": "Novohrad-Volynskyi (now Zviahel), Zhytomyr Oblast"
         }
       },
       "sources": [
@@ -131,7 +156,8 @@
       },
       "regionCode": "UA-46",
       "heroLabel": {
-        "uk": "І. Франко"
+        "uk": "І. Франко",
+        "en": "I. Franko"
       },
       "translations": {
         "uk": {
@@ -139,6 +165,12 @@
           "summary": "Письменник, вчений, громадський діяч.",
           "biography": "Народився в селі Нагуєвичі. Письменник, поет, публіцист, перекладач і вчений; автор повісті «Захар Беркут» (1883), вірша «Каменярі» та поеми «Мойсей» (1905). 1893 року здобув ступінь доктора філософії у Віденському університеті.\n\nПомер у Львові; похований на Личаківському цвинтарі.",
           "cityLabel": "Нагуєвичі, Львівська область"
+        },
+        "en": {
+          "displayName": "Ivan Franko",
+          "summary": "Writer, scholar and public figure.",
+          "biography": "Born in the village of Nahuievychi, he was a novelist, poet, journalist, translator and scholar. His works include the novel Zakhar Berkut (1883), the poem The Stonebreakers and the long poem Moses (1905). In 1893 he received a doctorate in philosophy from the University of Vienna.\n\nHe died in Lviv and is buried at Lychakiv Cemetery.",
+          "cityLabel": "Nahuievychi, Lviv Oblast"
         }
       },
       "sources": [
@@ -166,7 +198,8 @@
       },
       "regionCode": "UA-05",
       "heroLabel": {
-        "uk": "В. Стус"
+        "uk": "В. Стус",
+        "en": "V. Stus"
       },
       "translations": {
         "uk": {
@@ -174,6 +207,12 @@
           "summary": "Поет, перекладач, правозахисник.",
           "biography": "Народився в селі Рахнівка на Вінниччині. Поет, перекладач і літературознавець, член Української Гельсінської групи; автор збірок «Зимові дерева», «Веселий цвинтар» і «Палімпсести».\n\nБув заарештований 1972 і 1980 року. Помер у таборі особливого режиму поблизу села Кучино Пермської області. 1989 року перепохований на Байковому кладовищі в Києві.",
           "cityLabel": "Рахнівка, Вінницька область"
+        },
+        "en": {
+          "displayName": "Vasyl Stus",
+          "summary": "Poet, translator and human rights activist.",
+          "biography": "Born in the village of Rakhnivka in the Vinnytsia region, he was a poet, translator and literary critic, and a member of the Ukrainian Helsinki Group. His collections include Winter Trees, The Merry Cemetery and Palimpsests.\n\nHe was arrested in 1972 and again in 1980, and died in a strict-regime labour camp near the village of Kuchino in the Perm region. In 1989 he was reburied at Baikove Cemetery in Kyiv.",
+          "cityLabel": "Rakhnivka, Vinnytsia Oblast"
         }
       },
       "sources": [

@@ -1,6 +1,6 @@
 # GENCLUSTER | Ukraine — Phase 1 website
 
-Ukrainian-language memorial and cultural heritage platform.
+Memorial and cultural heritage platform in Ukrainian (default) and English.
 Next.js 16 (App Router, TypeScript, React 19) · Three.js hero · Supabase (PostgreSQL, Auth,
 Storage).
 
@@ -50,10 +50,10 @@ scripts/                       build-portraits.mjs, build-seed.mjs
 supabase/migrations/           0001 schema · 0002 access (RLS) · 0003 workflow · 0004 storage
 supabase/seed.sql              Generated demo heritage catalog
 src/proxy.ts                   Locale redirect + session refresh
-src/app/[lang]/                All pages, under /uk
+src/app/[lang]/                All pages, under /uk and /en
 src/app/auth/callback/         Completes the emailed sign-in link
 src/components/hero/           timeline.ts (pure), engine.ts (WebGL), Hero.tsx
-src/i18n/                      uk.ts dictionary
+src/i18n/                      uk.ts, en.ts dictionaries
 src/lib/                       data access, actions, validation, dates, star, media
 tests/unit · tests/db · tests/e2e
 docs/                          Screenshots, recording, measured performance, asset pipeline
@@ -61,9 +61,9 @@ docs/                          Screenshots, recording, measured performance, ass
 
 ## Routes and locale strategy
 
-Every page lives under `/uk/...`. A URL without the prefix redirects to it, and old `/ru/...`
-links land on the same Ukrainian page. The site is Ukrainian only; the locale segment and
-the database's per-language columns stay so another language can be added later.
+Every page lives under `/uk/...` (default) or `/en/...`. A URL without a prefix redirects to
+the visitor's last chosen language (cookie `gc_locale`), otherwise Ukrainian. The language
+switch keeps the current page and query. Old `/ru/...` links land on the same page.
 
 `/` home · `/heritage` · `/memorial` · `/memory` · `/people/[slug]` · `/submit` ·
 `/sign-in` · `/account` · `/admin` · `/about` · `/privacy` · `/terms` · `/contact`
@@ -74,7 +74,7 @@ the database's per-language columns stay so another language can be added later.
    and add `https://<your-domain>/auth/callback` as a redirect URL. Sign-in is by emailed
    one-time link (no passwords).
 2. Run the migrations in order in the SQL editor (or `supabase db push` with the CLI):
-   `0001_schema.sql`, `0002_access.sql`, `0003_workflow.sql`, `0004_storage.sql`.
+   `0001_schema.sql` … `0006_english.sql`.
 3. Optional demo catalog: run `supabase/seed.sql`. Skip it for a real launch, or delete the
    rows later with `delete from public.profiles where is_demo;`. The homepage hero always
    shows the five curated portraits from `content/demo-catalog.json`; without matching

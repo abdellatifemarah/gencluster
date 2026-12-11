@@ -12,12 +12,15 @@ const pages = [
   "/uk/about",
   "/uk/privacy",
   "/uk/contact",
+  "/en",
+  "/en/people/ivan-franko",
+  "/en/submit",
 ];
 
 for (const path of pages) {
   test(`axe: no WCAG A/AA violations (including contrast) on ${path}`, async ({ page }) => {
     await page.goto(path);
-    if (path === "/uk") {
+    if (path === "/uk" || path === "/en") {
       await expect(page.getByTestId("hero")).toHaveAttribute("data-mode", "animated", { timeout: 20_000 });
       await page.getByTestId("hero-pause").click();
     }

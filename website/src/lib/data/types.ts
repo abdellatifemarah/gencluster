@@ -69,7 +69,7 @@ export type HeroPerson = {
   label: string;
   years: string;
   summary: string;
-  quote: { text: string; attribution: string } | null;
+  quote: { text: string; attribution: string; lang: string } | null;
   thumb: string;
   image: string;
   bin: string;

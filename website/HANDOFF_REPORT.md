@@ -48,7 +48,7 @@ cycle, then a manual selection); `performance.json`.
 | Homepage matches the flat reference; screenshots at 1536×864 and 390×844; links work | Done, with the differences listed below |
 | Particles transform sphere → face → sphere; ≥ 2 portraits; stable UI; recording | Done (5 portraits) |
 | Previous / next, pause, no jump between faces, static fallback, reduced motion, no audio, resize / visibility | Done; tab-hidden behaviour not browser-tested |
-| Languages | Changed at the owner's request: the site is Ukrainian only, the UA / RU switch was removed, old `/ru` links redirect |
+| Languages | Changed at the owner's request: Ukrainian (default) and English with a UA / EN switch; Russian removed, old `/ru` links redirect. English text was written by the build and not reviewed by an editor; the English hero quotation is a working translation |
 | Heritage and memorial separate; search / filter; profile route; private data unreachable from the API | Done in demo mode and at database level |
 | Contributor auth, draft / submission / correction against a real backend; admin moderation with distinct roles; unauthorized access and uploads rejected | Done for new memorial pages on a live Supabase project (`npm run test:live`); corrections and relationships at database level only; real email delivery not exercised |
 | Approved links only in constellations; unknown dates preserved; stable star coordinates | Done |

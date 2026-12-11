@@ -10,11 +10,16 @@ values ('0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814', 'uk', 'Тарас Шевченк
 
 1847 року заарештований у справі Кирило-Мефодіївського братства й на десять років відправлений у солдати із забороною писати й малювати. Помер у Санкт-Петербурзі; перепохований на Чернечій горі поблизу Канева.', 'Моринці, нині Черкаська область', true)
 on conflict (profile_id, locale) do nothing;
+insert into public.profile_translations (profile_id, locale, display_name, summary, biography, city_label, reviewed)
+values ('0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814', 'en', 'Taras Shevchenko', 'Poet and painter, author of the Kobzar.', 'Born into a family of serfs in the village of Moryntsi, he was bought out of serfdom in 1838 and went on to study at the Imperial Academy of Arts in St Petersburg. His first collection of poems, the Kobzar, appeared in 1840.
+
+In 1847 he was arrested over his ties to the Brotherhood of Saints Cyril and Methodius and sent into the army for ten years, forbidden to write or paint. He died in St Petersburg and was reburied on Chernecha Hill near Kaniv.', 'Moryntsi, now Cherkasy Oblast', true)
+on conflict (profile_id, locale) do nothing;
 insert into public.sources (profile_id, citation_title, url, source_type, verification)
 select '0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814', 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Шевченко Тарас Григорович»', null, 'publication', 'approved'
 where not exists (select 1 from public.sources where profile_id = '0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814' and citation_title = 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Шевченко Тарас Григорович»');
-insert into public.media (profile_id, storage_key, alt_uk, rights_statement, provenance, consent_scope, is_artistic, status)
-select '0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814', '/hero/taras-shevchenko.webp', 'Тарас Шевченко — демонстраційне художнє зображення', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
+insert into public.media (profile_id, storage_key, alt_uk, alt_en, rights_statement, provenance, consent_scope, is_artistic, status)
+select '0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814', '/hero/taras-shevchenko.webp', 'Тарас Шевченко — демонстраційне художнє зображення', 'Taras Shevchenko — illustrative artwork for demonstration', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
 where not exists (select 1 from public.media where profile_id = '0b1f7c52-7a41-4a8e-9a53-1d2e6f0a1814' and storage_key = '/hero/taras-shevchenko.webp');
 insert into public.profiles (id, slug, category, name_original, birth_precision, birth_year, birth_month, birth_day, death_precision, death_year, death_month, death_day, region_code, is_demo, status, published_at)
 values ('3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', 'mykhailo-hrushevsky', 'heritage', 'Михайло Сергійович Грушевський', 'day', 1866, 9, 29, 'day', 1934, 11, 24, null, true, 'published', now())
@@ -24,11 +29,16 @@ values ('3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', 'uk', 'Михайло Груше
 
 У 1917–1918 роках був головою Української Центральної Ради. Помер у Кисловодську; похований на Байковому кладовищі в Києві.', 'Холм (нині Хелм, Польща)', true)
 on conflict (profile_id, locale) do nothing;
+insert into public.profile_translations (profile_id, locale, display_name, summary, biography, city_label, reviewed)
+values ('3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', 'en', 'Mykhailo Hrushevsky', 'Historian, head of the Ukrainian Central Rada.', 'Born in the town of Kholm, he wrote the multi-volume History of Ukraine-Rus. From 1897 to 1913 he led the Shevchenko Scientific Society in Lviv.
+
+In 1917–1918 he headed the Ukrainian Central Rada. He died in Kislovodsk and is buried at Baikove Cemetery in Kyiv.', 'Kholm (now Chełm, Poland)', true)
+on conflict (profile_id, locale) do nothing;
 insert into public.sources (profile_id, citation_title, url, source_type, verification)
 select '3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Грушевський Михайло Сергійович»', null, 'publication', 'approved'
 where not exists (select 1 from public.sources where profile_id = '3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866' and citation_title = 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Грушевський Михайло Сергійович»');
-insert into public.media (profile_id, storage_key, alt_uk, rights_statement, provenance, consent_scope, is_artistic, status)
-select '3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', '/hero/mykhailo-hrushevsky.webp', 'Михайло Грушевський — демонстраційне художнє зображення', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
+insert into public.media (profile_id, storage_key, alt_uk, alt_en, rights_statement, provenance, consent_scope, is_artistic, status)
+select '3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', '/hero/mykhailo-hrushevsky.webp', 'Михайло Грушевський — демонстраційне художнє зображення', 'Mykhailo Hrushevsky — illustrative artwork for demonstration', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
 where not exists (select 1 from public.media where profile_id = '3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866' and storage_key = '/hero/mykhailo-hrushevsky.webp');
 insert into public.profiles (id, slug, category, name_original, birth_precision, birth_year, birth_month, birth_day, death_precision, death_year, death_month, death_day, region_code, is_demo, status, published_at)
 values ('5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871', 'lesya-ukrainka', 'heritage', 'Леся Українка (Лариса Петрівна Косач)', 'day', 1871, 2, 25, 'day', 1913, 8, 1, 'UA-18', true, 'published', now())
@@ -38,11 +48,16 @@ values ('5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871', 'uk', 'Леся Українка
 
 Більшу частину життя боролася з туберкульозом. Померла в Сурамі (Грузія); похована на Байковому кладовищі в Києві.', 'Новоград-Волинський (нині Звягель), Житомирська область', true)
 on conflict (profile_id, locale) do nothing;
+insert into public.profile_translations (profile_id, locale, display_name, summary, biography, city_label, reviewed)
+values ('5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871', 'en', 'Lesya Ukrainka', 'Poet and thinker, a symbol of an unbreakable spirit.', 'Born Larysa Petrivna Kosach in Novohrad-Volynskyi (now Zviahel), she was a poet, playwright and translator. She wrote the fairy drama The Forest Song (1911) and the plays The Stone Host and The Noblewoman.
+
+She fought tuberculosis for most of her life. She died in Surami, Georgia, and is buried at Baikove Cemetery in Kyiv.', 'Novohrad-Volynskyi (now Zviahel), Zhytomyr Oblast', true)
+on conflict (profile_id, locale) do nothing;
 insert into public.sources (profile_id, citation_title, url, source_type, verification)
 select '5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871', 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Леся Українка»', null, 'publication', 'approved'
 where not exists (select 1 from public.sources where profile_id = '5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871' and citation_title = 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Леся Українка»');
-insert into public.media (profile_id, storage_key, alt_uk, rights_statement, provenance, consent_scope, is_artistic, status)
-select '5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871', '/hero/lesya-ukrainka.webp', 'Леся Українка — демонстраційне художнє зображення', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
+insert into public.media (profile_id, storage_key, alt_uk, alt_en, rights_statement, provenance, consent_scope, is_artistic, status)
+select '5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871', '/hero/lesya-ukrainka.webp', 'Леся Українка — демонстраційне художнє зображення', 'Lesya Ukrainka — illustrative artwork for demonstration', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
 where not exists (select 1 from public.media where profile_id = '5e2d8b34-91c6-4d7a-b0f2-4a6c8e1f1871' and storage_key = '/hero/lesya-ukrainka.webp');
 insert into public.profiles (id, slug, category, name_original, birth_precision, birth_year, birth_month, birth_day, death_precision, death_year, death_month, death_day, region_code, is_demo, status, published_at)
 values ('7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', 'ivan-franko', 'heritage', 'Іван Якович Франко', 'day', 1856, 8, 27, 'day', 1916, 5, 28, 'UA-46', true, 'published', now())
@@ -52,11 +67,16 @@ values ('7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', 'uk', 'Іван Франко', '
 
 Помер у Львові; похований на Личаківському цвинтарі.', 'Нагуєвичі, Львівська область', true)
 on conflict (profile_id, locale) do nothing;
+insert into public.profile_translations (profile_id, locale, display_name, summary, biography, city_label, reviewed)
+values ('7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', 'en', 'Ivan Franko', 'Writer, scholar and public figure.', 'Born in the village of Nahuievychi, he was a novelist, poet, journalist, translator and scholar. His works include the novel Zakhar Berkut (1883), the poem The Stonebreakers and the long poem Moses (1905). In 1893 he received a doctorate in philosophy from the University of Vienna.
+
+He died in Lviv and is buried at Lychakiv Cemetery.', 'Nahuievychi, Lviv Oblast', true)
+on conflict (profile_id, locale) do nothing;
 insert into public.sources (profile_id, citation_title, url, source_type, verification)
 select '7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Франко Іван Якович»', null, 'publication', 'approved'
 where not exists (select 1 from public.sources where profile_id = '7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856' and citation_title = 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Франко Іван Якович»');
-insert into public.media (profile_id, storage_key, alt_uk, rights_statement, provenance, consent_scope, is_artistic, status)
-select '7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', '/hero/ivan-franko.webp', 'Іван Франко — демонстраційне художнє зображення', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
+insert into public.media (profile_id, storage_key, alt_uk, alt_en, rights_statement, provenance, consent_scope, is_artistic, status)
+select '7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', '/hero/ivan-franko.webp', 'Іван Франко — демонстраційне художнє зображення', 'Ivan Franko — illustrative artwork for demonstration', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
 where not exists (select 1 from public.media where profile_id = '7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856' and storage_key = '/hero/ivan-franko.webp');
 insert into public.profiles (id, slug, category, name_original, birth_precision, birth_year, birth_month, birth_day, death_precision, death_year, death_month, death_day, region_code, is_demo, status, published_at)
 values ('9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938', 'vasyl-stus', 'heritage', 'Василь Семенович Стус', 'day', 1938, 1, 6, 'day', 1985, 9, 4, 'UA-05', true, 'published', now())
@@ -66,11 +86,16 @@ values ('9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938', 'uk', 'Василь Стус', '
 
 Був заарештований 1972 і 1980 року. Помер у таборі особливого режиму поблизу села Кучино Пермської області. 1989 року перепохований на Байковому кладовищі в Києві.', 'Рахнівка, Вінницька область', true)
 on conflict (profile_id, locale) do nothing;
+insert into public.profile_translations (profile_id, locale, display_name, summary, biography, city_label, reviewed)
+values ('9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938', 'en', 'Vasyl Stus', 'Poet, translator and human rights activist.', 'Born in the village of Rakhnivka in the Vinnytsia region, he was a poet, translator and literary critic, and a member of the Ukrainian Helsinki Group. His collections include Winter Trees, The Merry Cemetery and Palimpsests.
+
+He was arrested in 1972 and again in 1980, and died in a strict-regime labour camp near the village of Kuchino in the Perm region. In 1989 he was reburied at Baikove Cemetery in Kyiv.', 'Rakhnivka, Vinnytsia Oblast', true)
+on conflict (profile_id, locale) do nothing;
 insert into public.sources (profile_id, citation_title, url, source_type, verification)
 select '9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938', 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Стус Василь Семенович»', null, 'publication', 'approved'
 where not exists (select 1 from public.sources where profile_id = '9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938' and citation_title = 'Енциклопедія історії України (Інститут історії України НАН України), стаття «Стус Василь Семенович»');
-insert into public.media (profile_id, storage_key, alt_uk, rights_statement, provenance, consent_scope, is_artistic, status)
-select '9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938', '/hero/vasyl-stus.webp', 'Василь Стус — демонстраційне художнє зображення', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
+insert into public.media (profile_id, storage_key, alt_uk, alt_en, rights_statement, provenance, consent_scope, is_artistic, status)
+select '9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938', '/hero/vasyl-stus.webp', 'Василь Стус — демонстраційне художнє зображення', 'Vasyl Stus — illustrative artwork for demonstration', 'Демонстраційне концепт-зображення з дизайн-макета. Не є документальною фотографією; права та історичне походження не підтверджено.', 'Cropped from the approved design render in the developer handoff (AI-assisted concept art).', 'demo_only', true, 'approved'
 where not exists (select 1 from public.media where profile_id = '9d6b3f08-45a1-4c2e-8e97-2b7d5f9a1938' and storage_key = '/hero/vasyl-stus.webp');
 insert into public.relationships (id, from_id, to_id, type, status)
 values ('c1a2b3c4-0001-4000-8000-000000000001', '7a4f1d86-23e9-4b5c-a7d4-9c0e3b5d1856', '3c9a4e10-52b7-4f0c-8d61-7e5b2a9c1866', 'colleague', 'approved')
