@@ -19,10 +19,11 @@ grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 `;
 
-const dir = path.resolve(__dirname, "../../supabase");
+export const dir = path.resolve(__dirname, "../../supabase");
 
 export const USERS = {
   alice: "a0000000-0000-4000-8000-000000000001",
+  carol: "e0000000-0000-4000-8000-000000000005",
   bob: "b0000000-0000-4000-8000-000000000002",
   moderator: "c0000000-0000-4000-8000-000000000003",
   admin: "d0000000-0000-4000-8000-000000000004",
@@ -40,6 +41,7 @@ export async function createDb(options: { seed?: boolean } = {}) {
     "0003_workflow.sql",
     "0005_locale_en.sql",
     "0006_english.sql",
+    "0007_family.sql",
   ]) {
     await db.exec(fs.readFileSync(path.join(dir, "migrations", file), "utf8"));
   }
