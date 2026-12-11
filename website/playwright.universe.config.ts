@@ -9,7 +9,7 @@ const PORT = 3230;
  */
 export default defineConfig({
   testDir: "tests/e2e",
-  testMatch: /universe\.spec\.ts/,
+  testMatch: /universe(-perf)?\.spec\.ts/,
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,

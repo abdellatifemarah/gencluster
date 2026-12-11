@@ -19,7 +19,7 @@ export default defineConfig({
     {
       name: "chrome",
       // The 3D universe needs its feature flag at build time: see playwright.universe.config.ts.
-      testIgnore: /universe\.spec\.ts/,
+      testIgnore: /universe(-perf)?\.spec\.ts/,
       use: {
         channel: "chrome",
         launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=default"] },

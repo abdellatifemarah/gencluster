@@ -40,11 +40,18 @@ export type Universe3DLabels = {
 };
 
 type UniverseState = { mode: "2d" | "3d"; lod: Lod; points: number; clusters: number; renderer: string };
+type UniverseMeasure = { frames: number; fps: number; worstFrameMs: number };
 
 declare global {
   interface Window {
     /** Review hook, like the hero's: reports what the view is drawing. */
-    __gcUniverse?: { state(): UniverseState };
+    __gcUniverse?: {
+      state(): UniverseState;
+      /** Test-only: draws another star set through the normal path (index, clusters, LOD). */
+      setStars?(list: UniverseStar[]): void;
+      /** Test-only: turns the view continuously for `ms` and reports the frames really drawn. */
+      measure?(ms: number): Promise<UniverseMeasure>;
+    };
   }
 }
 
@@ -89,7 +96,7 @@ type Selection = { kind: "star"; star: UniverseStar } | { kind: "cluster"; clust
  * and nothing is rendered while the view is off-screen or the tab is hidden.
  */
 export default function Universe3D({
-  stars,
+  stars: published,
   profileBase,
   regions,
   labels,
@@ -112,6 +119,9 @@ export default function Universe3D({
     focus(p: { x: number; y: number; z: number }): void;
   } | null>(null);
   const [selection, setSelection] = useState<Selection>(null);
+  // Only the performance test replaces the published stars (window.__gcUniverse.setStars).
+  const [override, setOverride] = useState<UniverseStar[] | null>(null);
+  const stars = override ?? published;
   const unavailable = useRef(onUnavailable);
   useEffect(() => {
     unavailable.current = onUnavailable;
@@ -270,10 +280,29 @@ export default function Universe3D({
     let frame = 0;
     let running = false;
     let last = performance.now();
+    let probe: { from: number; until: number; frames: number; worst: number; done(r: UniverseMeasure): void } | null =
+      null;
     function tick(now: number) {
       frame = 0;
-      const dt = Math.min(0.1, (now - last) / 1000);
+      const gap = now - last;
+      const dt = Math.min(0.1, gap / 1000);
       last = now;
+      if (probe) {
+        // Every frame is drawn while measuring, so the figure reflects the real draw cost.
+        if (probe.frames > 0) probe.worst = Math.max(probe.worst, gap);
+        probe.frames += 1;
+        orbit.yaw += dt * 0.25;
+        dirty = true;
+        if (now >= probe.until) {
+          const seconds = (now - probe.from) / 1000;
+          probe.done({
+            frames: probe.frames,
+            fps: Math.round((probe.frames / seconds) * 10) / 10,
+            worstFrameMs: Math.round(probe.worst * 10) / 10,
+          });
+          probe = null;
+        }
+      }
       if (idle) {
         orbit.yaw += dt * 0.035;
         dirty = true;
@@ -414,6 +443,12 @@ export default function Universe3D({
     sync();
     window.__gcUniverse = {
       state: () => ({ mode: "3d", lod, points: n, clusters: clusters.length, renderer: rendererName }),
+      setStars: (list) => setOverride(list),
+      measure: (ms) =>
+        new Promise((done) => {
+          const from = performance.now();
+          probe = { from, until: from + ms, frames: 0, worst: 0, done };
+        }),
     };
 
     return () => {

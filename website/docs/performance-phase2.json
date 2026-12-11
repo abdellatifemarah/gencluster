@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-11T20:43:50.374Z",
+  "note": "Synthetic test points, generated in the browser by tests/e2e/universe-perf.spec.ts. Not application data.",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+  "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (CML GT2), OpenGL 4.6)",
+  "measureMs": 4000,
+  "results": [
+    {
+      "viewport": "1536x864",
+      "stars": 5000,
+      "mode": "far",
+      "lod": "clusters",
+      "frames": 241,
+      "fps": 60.1,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "1536x864",
+      "stars": 5000,
+      "mode": "near",
+      "lod": "labels",
+      "frames": 241,
+      "fps": 60.2,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "1536x864",
+      "stars": 20000,
+      "mode": "far",
+      "lod": "clusters",
+      "frames": 241,
+      "fps": 60.1,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "1536x864",
+      "stars": 20000,
+      "mode": "near",
+      "lod": "labels",
+      "frames": 241,
+      "fps": 60,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "1536x864",
+      "stars": 50000,
+      "mode": "far",
+      "lod": "clusters",
+      "frames": 241,
+      "fps": 60.1,
+      "worstFrameMs": 16.8,
+      "clusters": 512
+    },
+    {
+      "viewport": "1536x864",
+      "stars": 50000,
+      "mode": "near",
+      "lod": "labels",
+      "frames": 233,
+      "fps": 58.1,
+      "worstFrameMs": 33.4,
+      "clusters": 512
+    },
+    {
+      "viewport": "390x844",
+      "stars": 5000,
+      "mode": "far",
+      "lod": "clusters",
+      "frames": 241,
+      "fps": 60.2,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "390x844",
+      "stars": 5000,
+      "mode": "near",
+      "lod": "labels",
+      "frames": 241,
+      "fps": 60.1,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "390x844",
+      "stars": 20000,
+      "mode": "far",
+      "lod": "clusters",
+      "frames": 241,
+      "fps": 60.1,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "390x844",
+      "stars": 20000,
+      "mode": "near",
+      "lod": "labels",
+      "frames": 241,
+      "fps": 60.2,
+      "worstFrameMs": 16.8,
+      "clusters": 216
+    },
+    {
+      "viewport": "390x844",
+      "stars": 50000,
+      "mode": "far",
+      "lod": "clusters",
+      "frames": 241,
+      "fps": 60.2,
+      "worstFrameMs": 16.8,
+      "clusters": 512
+    },
+    {
+      "viewport": "390x844",
+      "stars": 50000,
+      "mode": "near",
+      "lod": "labels",
+      "frames": 238,
+      "fps": 59.3,
+      "worstFrameMs": 33.4,
+      "clusters": 512
+    }
+  ]
+}

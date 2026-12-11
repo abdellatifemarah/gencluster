@@ -183,6 +183,43 @@ test("a family builds its private space; nobody outside can see any of it", asyn
   const bytes = Buffer.from(await (await admin.storage.from("family-media").download(key)).data!.arrayBuffer());
   expect(bytes.includes(Buffer.from("EXIF-FAMILY-SECRET"))).toBe(false);
 
+  // --- original audio: a real (silent) WAV recording is stored privately and plays from a signed link
+  const wav = Buffer.alloc(44 + 8000);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(36 + 8000, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20); // PCM
+  wav.writeUInt16LE(1, 22); // mono
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(8000, 28);
+  wav.writeUInt16LE(1, 32);
+  wav.writeUInt16LE(8, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(8000, 40);
+  wav.fill(128, 44);
+  if (!(await upload.evaluate((d: HTMLDetailsElement) => d.open))) await upload.locator("summary").click();
+  await upload.locator('input[type="file"]').setInputFiles({ name: "voice.wav", mimeType: "audio/wav", buffer: wav });
+  await upload.locator('[name="caption"]').fill("E2E голос");
+  await upload.locator('[name="original"]').check();
+  await upload.getByRole("button", { name: "Завантажити" }).click();
+  const player = entry.locator("audio");
+  await expect(player).toHaveCount(1, { timeout: 30_000 });
+  const audioSrc = (await player.getAttribute("src"))!;
+  expect(audioSrc).toContain("/object/sign/family-media/");
+  const played = await fetch(audioSrc);
+  expect(played.ok).toBe(true);
+  expect(
+    Buffer.from(await played.arrayBuffer())
+      .subarray(0, 4)
+      .toString(),
+  ).toBe("RIFF");
+  const audioKey = audioSrc.split("/family-media/")[1].split("?")[0];
+  expect(audioKey).toMatch(new RegExp(`^${spaceId}/[0-9a-f-]{36}\\.wav$`));
+  expect((await fetch(`${url}/storage/v1/object/public/family-media/${audioKey}`)).ok).toBe(false);
+  expect((await fetch(audioSrc.split("?")[0])).ok).toBe(false); // no token, no file
+  expect((await admin.storage.from("family-media").list(spaceId)).data).toHaveLength(2);
+
   // --- accessibility of the full page, both languages
   for (const lang of ["uk", "en"]) {
     await owner.goto(`/${lang}/family/${spaceId}`);
@@ -236,6 +273,7 @@ test("a family builds its private space; nobody outside can see any of it", asyn
     expect((await session.from(table).select("*")).data ?? [], table).toEqual([]);
   }
   expect((await session.storage.from("family-media").download(key)).error).not.toBeNull();
+  expect((await session.storage.from("family-media").download(audioKey)).error).not.toBeNull();
   expect(
     (
       await session.storage

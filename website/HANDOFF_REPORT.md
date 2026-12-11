@@ -28,6 +28,17 @@ Evidence in `docs/`: screenshots at 1536×864 (portrait, sphere, converging), 14
 the rest only spot-checked); `recordings/hero-cycle-and-selection.webm` (one full
 cycle, then a manual selection); `performance.json`.
 
+## Performance (3D universe)
+
+Measured with synthetic test points created inside the test only (`tests/e2e/universe-perf.spec.ts`,
+results in `docs/performance-phase2.json`), Chrome on Intel UHD integrated graphics: 5,000, 20,000
+and 50,000 stars at 1536×864 and 390×844 all held 58 to 60 frames per second, zoomed out
+(clusters) and zoomed in (individual stars). Not measured on real phones.
+
+The `0008` storage migration was rolled back and re-applied from the files on the development
+project. Supabase does not allow removing a bucket through SQL, so the rollback closes the
+bucket and the bucket itself is removed through the Storage API (noted in the script).
+
 ## Not run or not verified
 
 - **Sign-in email.** Supabase accepted a real sign-in email for delivery to the owner's
@@ -143,10 +154,9 @@ any public search of family data.
 
 ## Not run or not verified
 
-- Nothing from Phase 2 has run against production; the `0008` storage rollback has never been run.
+- Nothing from Phase 2 has run against production.
 - Real phones, Safari, screen readers.
-- 3D universe with more than the 5 demo profiles in a browser (clustering is unit-tested to 50,000 points).
-- Audio upload with a real recording (only rejection of a fake file was exercised live).
+- Real audio recordings in formats other than WAV (a generated WAV was uploaded and played back live).
 
 ## Bugs found by the tests and fixed
 
