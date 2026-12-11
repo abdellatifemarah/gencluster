@@ -379,6 +379,10 @@ main {
   font-size: 24px;
   color: var(--text);
 }
+.prose section {
+  display: grid;
+  gap: 14px;
+}
 .prose a {
   color: var(--gold-strong);
 }

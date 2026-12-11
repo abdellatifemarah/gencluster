@@ -284,11 +284,18 @@ test.describe("demo mode never fakes a write", () => {
     }
   });
 
-  test("legal pages are marked as drafts and the contact page admits it has no address yet", async ({ page }) => {
-    for (const path of ["/uk/privacy", "/en/terms"]) {
+  test("legal pages carry the full policy and terms, and the contact page admits it has no address yet", async ({
+    page,
+  }) => {
+    for (const path of ["/uk/privacy", "/en/privacy", "/uk/terms", "/en/terms"]) {
       await page.goto(path);
-      await expect(page.getByTestId("legal-draft")).toBeVisible();
+      await expect(page.getByTestId("legal-draft")).toHaveCount(0);
+      expect(await page.getByTestId("legal-text").locator("h2").count()).toBeGreaterThanOrEqual(10);
+      expect((await page.getByTestId("legal-text").innerText()).length).toBeGreaterThan(3000);
     }
+    await page.goto("/en/privacy");
+    await expect(page.getByTestId("legal-text")).toContainText("12 December 2026");
+    await expect(page.getByTestId("legal-text")).toContainText("Ukrainian Parliament Commissioner for Human Rights");
     await page.goto("/uk/contact");
     await expect(page.getByTestId("contact-missing")).toBeVisible();
     await page.goto("/uk/about");

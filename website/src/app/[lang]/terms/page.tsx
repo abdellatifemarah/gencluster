@@ -14,12 +14,15 @@ export default async function Page({ params }: PageProps<"/[lang]/terms">) {
         <span className="eyebrow">{t.brand.tagline}</span>
         <h1 className="page-title">{t.pages.termsTitle}</h1>
       </header>
-      <p className="notice" style={{ marginBottom: 28 }} data-testid="legal-draft">
-        {t.pages.draftNotice}
-      </p>
-      <div className="prose">
-        {t.pages.terms.map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
+      <div className="prose" data-testid="legal-text">
+        <p className="meta">{t.pages.legalEffective}</p>
+        {t.pages.terms.map((section) => (
+          <section key={section.heading} aria-label={section.heading}>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </section>
         ))}
       </div>
     </div>

@@ -226,18 +226,173 @@ const en: Dictionary = {
     ],
     privacyTitle: "Privacy",
     termsTitle: "Terms of use",
-    draftNotice:
-      "Draft for legal review. This text is not a policy in force and does not mean the site meets legal requirements.",
+    legalEffective: "In effect from 12 December 2026.",
     privacy: [
-      "What we collect: your email address, for signing in; the information you submit for a memorial page; technical logs kept free of unnecessary personal data.",
-      "What we don’t collect: home addresses, medical or genetic data, information about living family members, or military service information.",
-      "Who can see it: published pages are visible to everyone. Drafts, notes for the moderator and your email address are visible only to you and the moderators.",
-      "Corrections and removal: you can ask for a page to be corrected or taken down through the Contact page or the correction form on the page itself.",
+      {
+        heading: "Who we are",
+        paragraphs: [
+          "This site is run by the GENCLUSTER | Ukraine project team (“we”). We decide how the personal data described here is used. You can reach us through the Contact page.",
+          "This policy explains what we collect, why, who can see it and what you can ask us to do. It applies to the public site and to private family spaces where they are available.",
+        ],
+      },
+      {
+        heading: "What we collect",
+        paragraphs: [
+          "Account: your email address and, if you choose a password, a scrambled (hashed) version of it kept by our authentication provider. We never see or store the password itself. You can also sign in with a one-time link sent to your email.",
+          "Submissions for public pages: the names, dates, places, texts and photographs you send for a memorial or heritage page, your notes for the moderator, and any corrections you suggest.",
+          "Private family spaces: the name of the space, the name you choose to show to other members, the people, family ties, stories, letters, dates, photographs and audio that members add, and invitations and their status.",
+          "Technical data: our hosting providers process the data needed to deliver the site and keep it secure, such as your IP address and browser type. We keep a record of moderation actions and, in family spaces, an activity log that holds identifiers and action names only, not names or content.",
+        ],
+      },
+      {
+        heading: "What we don’t collect",
+        paragraphs: [
+          "We don’t use analytics, advertising or tracking cookies, and we don’t sell or rent data. Fonts are served from our own site, not from a third party.",
+          "We don’t ask for home addresses, identity documents, health or genetic information, or military service information. Please don’t enter them anywhere on the site.",
+          "We don’t match relatives automatically and we don’t infer family ties from surnames or dates. We don’t create synthetic voices or animated likenesses of anyone.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "We use only the cookies the site needs to work: one that keeps you signed in and one that remembers your language (gc_locale). They are not used to follow you across other sites.",
+        ],
+      },
+      {
+        heading: "Why we use data, and our legal grounds",
+        paragraphs: [
+          "To provide the service you asked for: creating your account, saving your drafts, reviewing and publishing submissions, and running family spaces.",
+          "With consent: publishing what you submit, and recording a living person in a family space, which is allowed only when a member declares that the person has agreed.",
+          "For our legitimate interest in preserving memory and cultural heritage, keeping the site accurate, and preventing abuse, including the review of every submission by a moderator.",
+          "To meet legal obligations where they apply to us.",
+        ],
+      },
+      {
+        heading: "Who can see what",
+        paragraphs: [
+          "Published pages are public. Anyone can read them and search engines may index them.",
+          "Your email address, your drafts and your notes for the moderator are visible only to you and to the moderators. Your email address is never published.",
+          "A private family space is visible only to its members, who join by invitation. Moderators and administrators of the site cannot open family spaces through the site. Like any hosted service, the underlying database can technically be reached by the people who operate the infrastructure; that access is used only for maintenance, security and legal obligations, and for removal requests described below.",
+          "Files in family spaces are kept in private storage and served to members through links that expire after a short time.",
+        ],
+      },
+      {
+        heading: "Photographs and audio",
+        paragraphs: [
+          "Photographs are re-encoded before they are stored, which removes embedded information such as the location where a picture was taken.",
+          "Audio files in family spaces are stored as you upload them and may contain embedded information, such as the recording device or date. Check a file before uploading it if that matters to you.",
+        ],
+      },
+      {
+        heading: "Living people",
+        paragraphs: [
+          "Public memorial and heritage pages are not for living people.",
+          "In a private family space, a living person can be recorded only when a member confirms that the person has agreed and notes how. We don’t verify that declaration ourselves. A living person’s record can never be linked to a public page.",
+          "If you are recorded in a family space and want to be removed, ask a member of that space, or write to us through the Contact page. Withdrawing consent deletes the record, the ties and story links that refer to it, and its files.",
+        ],
+      },
+      {
+        heading: "Where data is kept",
+        paragraphs: [
+          "The database, sign-in system and file storage are provided by Supabase and located in the European Union (Western Europe). The website is hosted by Vercel, which may process technical data on servers in other countries in order to deliver pages quickly. These providers act on our instructions.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        paragraphs: [
+          "Account data: until you ask us to delete your account. Drafts: until you delete them. Published pages: until they are taken down. Family space data: until a member deletes it, or the owner deletes the space, which removes its records and files.",
+          "Records of moderation actions and the family activity log are kept to show what was done and when. Backups are managed by our hosting provider and are overwritten on its schedule.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        paragraphs: [
+          "You can ask us for a copy of your data, to correct it, to delete it, or to stop using it, and you can withdraw consent at any time. To correct a public page, use “Suggest a correction” on that page; for everything else, use the Contact page. We aim to reply within one month.",
+          "If you are in the European Union, these rights come from the General Data Protection Regulation (GDPR). In Ukraine they come from the Law of Ukraine “On Personal Data Protection”. You may also complain to your data-protection authority; in Ukraine this is the Ukrainian Parliament Commissioner for Human Rights.",
+        ],
+      },
+      {
+        heading: "Children",
+        paragraphs: [
+          "Accounts are for people aged 16 or over. If you believe a younger person has created an account, tell us and we will remove it.",
+        ],
+      },
+      {
+        heading: "Changes to this policy",
+        paragraphs: [
+          "If we change this policy, we will publish the new version here with a new date. If a change affects how we use data you have already given us, we will say so clearly on the site.",
+        ],
+      },
     ],
     terms: [
-      "By submitting material you confirm that you have the right to do so and that the family has agreed.",
-      "Moderators may decline a submission, ask for changes, or unpublish a page.",
-      "You may not submit invented information, material without the rights holder’s permission, or any military service information.",
+      {
+        heading: "About these terms",
+        paragraphs: [
+          "These terms apply to everyone who uses GENCLUSTER | Ukraine. By creating an account or sending material you agree to them. The site is run by the GENCLUSTER | Ukraine project team; you can reach us through the Contact page.",
+        ],
+      },
+      {
+        heading: "Accounts",
+        paragraphs: [
+          "You need an account to submit material or to use a family space. You must be 16 or over, use an email address that is yours, and keep your password to yourself. You are responsible for what is done through your account.",
+        ],
+      },
+      {
+        heading: "What you may submit",
+        paragraphs: [
+          "Submit only what you believe to be true and can stand behind. Memorial pages are for people who have died; send them only if you are family or close to the person, or have the family’s agreement.",
+          "Write with respect for the dead and for the living. Do not submit invented people, invented casualties, invented biographies, quotations you cannot source, or figures you cannot support.",
+          "Do not submit military service information, home addresses, identity documents, or health or genetic information.",
+        ],
+      },
+      {
+        heading: "What is not allowed",
+        paragraphs: [
+          "Hatred or incitement against any group, justification or propaganda of aggression or war crimes, harassment or threats, private information about other people without a proper reason, material you have no right to share, spam, and attempts to break or overload the site or to reach other people’s data.",
+        ],
+      },
+      {
+        heading: "Your material and the permission you give us",
+        paragraphs: [
+          "You keep ownership of everything you submit. You give us a non-exclusive, free permission to store it, to display it on the site and to adapt it technically (for example, resizing a photograph) for as long as it remains on the site. You confirm that you have the right to give this permission.",
+          "For photographs and audio, you confirm that the file is an original you are entitled to share, or that the rights holder has agreed.",
+        ],
+      },
+      {
+        heading: "Moderation",
+        paragraphs: [
+          "Every submission for a public page is reviewed by a moderator before it appears. Moderators may publish it, ask for changes, decline it, or later take a page down. We may remove material or close an account that breaks these terms.",
+          "Anyone can ask for a correction or for a page to be taken down. We consider requests from the family of the person concerned with particular care.",
+        ],
+      },
+      {
+        heading: "Private family spaces",
+        paragraphs: [
+          "A family space belongs to its members. The owner decides who is invited and what role each member has. Members are responsible for what they add, for having the agreement of any living person they record, and for removing a record when that person asks.",
+          "Family ties shown in a space are statements made by its members. We do not check them. We do not moderate private spaces, but we will act on a removal request from a person recorded there and on anything the law requires of us.",
+          "Deleting a space removes its records and files and cannot be undone.",
+        ],
+      },
+      {
+        heading: "What the site is not",
+        paragraphs: [
+          "The site is not an official register and nothing on it is legal proof of identity, death, kinship or inheritance. It does not replace archives or public authorities.",
+          "The site is a place for memory. It is not a medical or psychological service and makes no promise of any therapeutic effect.",
+        ],
+      },
+      {
+        heading: "Availability and liability",
+        paragraphs: [
+          "We work to keep the site running and your material safe, but we provide it as it is, without a guarantee that it will always be available or free of errors. Keep your own copies of anything important. To the extent the law allows, we are not liable for loss caused by interruptions, by other users’ material, or by reliance on information on the site.",
+        ],
+      },
+      {
+        heading: "Changes and applicable law",
+        paragraphs: [
+          "We may update these terms; the new version will be published here with a new date. If you keep using the site after a change, the new terms apply to you.",
+          "These terms do not take away any rights that the consumer or data-protection law of your country gives you. We will try to settle any disagreement directly with you first.",
+        ],
+      },
     ],
     contactTitle: "Contact and corrections",
     contact: [
