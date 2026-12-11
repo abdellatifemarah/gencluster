@@ -1,0 +1,8 @@
+.local-backend
+test-results
+test-results-live
+docs
+tests
+assets-src
+node_modules
+.next
